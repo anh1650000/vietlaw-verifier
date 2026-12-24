@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import {
   BookOpen,
   Calendar,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-vue-next'
 import { resolveExternalDocUrl } from '../api/client'
 import { t } from '../i18n'
+import UiTooltip from './UiTooltip.vue'
 
 const props = defineProps({
   sourceDoc: {
@@ -24,6 +25,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close'])
 const copied = ref(false)
+const bodyRef = ref(null)
 
 const externalUrl = computed(() => resolveExternalDocUrl(props.sourceDoc))
 
@@ -49,11 +51,13 @@ function onKeydown(e) {
 
 watch(
   () => props.sourceDoc,
-  (val) => {
+  async (val) => {
     if (val) {
       document.body.style.overflow = 'hidden'
       window.addEventListener('keydown', onKeydown)
       copied.value = false
+      await nextTick()
+      if (bodyRef.value) bodyRef.value.scrollTop = 0
     } else {
       document.body.style.overflow = ''
       window.removeEventListener('keydown', onKeydown)
@@ -96,7 +100,6 @@ async function copyFilePath() {
         <div
           class="flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
         >
-          <!-- Header -->
           <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6">
             <div class="min-w-0">
               <div class="mb-1 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-legal-900">
@@ -114,13 +117,13 @@ async function copyFilePath() {
               type="button"
               class="shrink-0 rounded-lg p-2 text-slate-500 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900"
               :aria-label="t.modal.close"
+              :title="t.modal.close"
               @click="emit('close')"
             >
               <X class="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          <!-- Metadata grid -->
           <div class="grid grid-cols-1 gap-3 border-b border-slate-200 bg-slate-50/80 px-5 py-3.5 text-xs sm:grid-cols-2 sm:px-6">
             <div class="flex items-start gap-2">
               <FileText class="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
@@ -163,8 +166,7 @@ async function copyFilePath() {
             </div>
           </div>
 
-          <!-- Scrollable body -->
-          <div class="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
+          <div ref="bodyRef" class="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
             <section class="rounded-xl border border-blue-200 bg-blue-50/60 p-4">
               <div class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-legal-900">
                 <BookOpen class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -190,47 +192,22 @@ async function copyFilePath() {
             </section>
           </div>
 
-          <!-- Footer: External Vercel Portfolio DB Link slot -->
-          <div class="border-t border-slate-200 bg-slate-50 px-5 py-4 sm:px-6">
-            <div v-if="externalUrl" class="flex flex-wrap items-center justify-between gap-3">
-              <p class="text-xs text-slate-600">
-                <span class="font-mono text-slate-800">{{ sourceDoc.relative_path || sourceDoc.file_name }}</span>
-              </p>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition-colors duration-200 hover:bg-slate-100"
-                  @click="copyFilePath"
-                >
-                  <Check v-if="copied" class="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-                  <Copy v-else class="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{{ copied ? t.modal.copied : t.modal.copyPath }}</span>
-                </button>
-                <a
-                  :href="externalUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 rounded-lg bg-legal-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-legal-800"
-                >
-                  <span>{{ t.modal.openExternal }}</span>
-                  <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div v-else class="space-y-3">
-              <div class="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/80 p-3">
-                <Info class="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true" />
-                <div class="text-xs leading-relaxed text-amber-900">
-                  <div class="font-semibold">{{ t.modal.pendingStorageTitle }}</div>
-                  <p class="mt-0.5 text-amber-800">{{ t.modal.pendingStorageDesc }}</p>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="truncate font-mono text-xs text-slate-600">
+          <div class="border-t border-slate-200 bg-slate-50 px-5 py-3.5 sm:px-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex min-w-0 items-center gap-2 text-xs text-slate-600">
+                <UiTooltip v-if="!externalUrl" :text="t.tips.pendingStorageHint" position="right">
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-900">
+                    <Info class="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span>{{ t.modal.pendingStorageLine }}</span>
+                  </span>
+                </UiTooltip>
+                <span class="hidden truncate font-mono text-[11px] text-slate-500 sm:inline">
                   {{ sourceDoc.relative_path || sourceDoc.file_name }}
                 </span>
-                <div class="flex items-center gap-2">
+              </div>
+
+              <div class="flex items-center gap-2">
+                <UiTooltip :text="t.tips.copyPath" position="top">
                   <button
                     type="button"
                     class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-200 hover:bg-slate-100"
@@ -240,14 +217,27 @@ async function copyFilePath() {
                     <Copy v-else class="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{{ copied ? t.modal.copied : t.modal.copyPath }}</span>
                   </button>
-                  <button
-                    type="button"
-                    class="rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-slate-800"
-                    @click="emit('close')"
-                  >
-                    {{ t.modal.close }}
-                  </button>
-                </div>
+                </UiTooltip>
+
+                <a
+                  v-if="externalUrl"
+                  :href="externalUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-legal-900 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-legal-800"
+                >
+                  <span>{{ t.modal.openExternal }}</span>
+                  <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+
+                <button
+                  v-else
+                  type="button"
+                  class="rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-slate-800"
+                  @click="emit('close')"
+                >
+                  {{ t.modal.close }}
+                </button>
               </div>
             </div>
           </div>

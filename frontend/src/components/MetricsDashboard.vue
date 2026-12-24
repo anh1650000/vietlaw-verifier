@@ -4,6 +4,7 @@ import { BarChart3, BookOpen, Database, Gauge, Thermometer } from 'lucide-vue-ne
 import { getMetrics } from '../api/client'
 import { SAMPLE_METRICS_FALLBACK } from '../data/samplePreview'
 import { t } from '../i18n'
+import UiTooltip from './UiTooltip.vue'
 
 const metrics = ref(SAMPLE_METRICS_FALLBACK)
 const loadedFromApi = ref(false)
@@ -29,7 +30,6 @@ const training = computed(() => metrics.value.training || {})
 const history = computed(() => training.value.history || {})
 const evalData = computed(() => metrics.value.evaluation || {})
 
-// SVG Line chart helper
 function buildLinePath(values, width, height, pad, maxVal) {
   if (!values || !values.length) return ''
   const plotW = width - pad * 2
@@ -106,64 +106,71 @@ const splits = computed(() => {
 
 <template>
   <div class="space-y-6">
-    <!-- KPI Cards -->
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-600">{{ t.metrics.valF1 }}</span>
-          <Gauge class="h-4 w-4 text-legal-900" aria-hidden="true" />
+      <UiTooltip :text="t.tips.valF1" position="top" class="block w-full">
+        <div class="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-600">{{ t.metrics.valF1 }}</span>
+            <Gauge class="h-4 w-4 text-legal-900" aria-hidden="true" />
+          </div>
+          <div class="mt-2 tabular-nums text-2xl font-bold text-slate-900">
+            {{ ((training.best_val_f1 || 0) * 100).toFixed(2) }}%
+          </div>
+          <div class="mt-1 text-xs text-slate-500">E5 + PhoBERT</div>
         </div>
-        <div class="mt-2 tabular-nums text-2xl font-bold text-slate-900">
-          {{ ((training.best_val_f1 || 0) * 100).toFixed(2) }}%
-        </div>
-        <div class="mt-1 text-xs text-slate-500">Dual-Transformer (E5 + PhoBERT)</div>
-      </div>
+      </UiTooltip>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-600">{{ t.metrics.temperature }}</span>
-          <Thermometer class="h-4 w-4 text-legal-900" aria-hidden="true" />
+      <UiTooltip :text="t.tips.temperature" position="top" class="block w-full">
+        <div class="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-600">{{ t.metrics.temperature }}</span>
+            <Thermometer class="h-4 w-4 text-legal-900" aria-hidden="true" />
+          </div>
+          <div class="mt-2 tabular-nums text-2xl font-bold text-slate-900">
+            {{ Number(training.temperature || 1).toFixed(4) }}
+          </div>
+          <div class="mt-1 text-xs text-slate-500">L-BFGS</div>
         </div>
-        <div class="mt-2 tabular-nums text-2xl font-bold text-slate-900">
-          {{ Number(training.temperature || 1).toFixed(4) }}
-        </div>
-        <div class="mt-1 text-xs text-slate-500">L-BFGS Validation Calibration</div>
-      </div>
+      </UiTooltip>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-600">{{ t.metrics.corpusDocs }}</span>
-          <BookOpen class="h-4 w-4 text-legal-900" aria-hidden="true" />
+      <UiTooltip :text="t.tips.corpusDocs" position="top" class="block w-full">
+        <div class="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-600">{{ t.metrics.corpusDocs }}</span>
+            <BookOpen class="h-4 w-4 text-legal-900" aria-hidden="true" />
+          </div>
+          <div class="mt-2 tabular-nums text-2xl font-bold text-slate-900">
+            {{ corpus.num_docs || 0 }}
+          </div>
+          <div class="mt-1 tabular-nums text-xs text-slate-500">
+            {{ (corpus.num_articles || 0).toLocaleString() }} {{ t.metrics.articlesSuffix }}
+          </div>
         </div>
-        <div class="mt-2 tabular-nums text-2xl font-bold text-slate-900">
-          {{ corpus.num_docs || 0 }}
-        </div>
-        <div class="mt-1 tabular-nums text-xs text-slate-500">
-          {{ (corpus.num_articles || 0).toLocaleString() }} {{ t.metrics.articlesSuffix }}
-        </div>
-      </div>
+      </UiTooltip>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-600">{{ t.metrics.indexedChunks }}</span>
-          <Database class="h-4 w-4 text-legal-900" aria-hidden="true" />
+      <UiTooltip :text="loadedFromApi ? t.tips.apiSource : t.tips.staticSource" position="top" class="block w-full">
+        <div class="w-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-600">{{ t.metrics.indexedChunks }}</span>
+            <Database class="h-4 w-4 text-legal-900" aria-hidden="true" />
+          </div>
+          <div class="mt-2 tabular-nums text-2xl font-bold text-slate-900">
+            {{ (corpus.num_indexed_chunks || 0).toLocaleString() }}
+          </div>
+          <div class="mt-1 text-xs text-slate-500">
+            {{ loadedFromApi ? '/api/metrics' : 'JSON' }}
+          </div>
         </div>
-        <div class="mt-2 tabular-nums text-2xl font-bold text-slate-900">
-          {{ (corpus.num_indexed_chunks || 0).toLocaleString() }}
-        </div>
-        <div class="mt-1 text-xs text-slate-500">
-          {{ loadedFromApi ? 'Loaded via /api/metrics' : 'Static report snapshot' }}
-        </div>
-      </div>
+      </UiTooltip>
     </section>
 
-    <!-- Training Curves -->
     <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h3 class="text-base font-semibold text-slate-900">{{ t.metrics.trainingCurvesTitle }}</h3>
-          <p class="mt-0.5 text-xs text-slate-600">{{ t.metrics.trainingCurvesDesc }}</p>
-        </div>
+        <UiTooltip :text="t.tips.trainingCurves" position="right">
+          <h3 class="inline-block text-base font-semibold text-slate-900 underline decoration-slate-300 decoration-dotted underline-offset-4">
+            {{ t.metrics.trainingCurvesTitle }}
+          </h3>
+        </UiTooltip>
         <div class="flex items-center gap-4 text-xs text-slate-700">
           <span class="inline-flex items-center gap-1.5">
             <span class="h-2.5 w-2.5 rounded-full bg-legal-900" />
@@ -177,7 +184,6 @@ const splits = computed(() => {
       </div>
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <!-- Loss SVG -->
         <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
           <div class="mb-2 text-xs font-semibold text-slate-700">{{ t.metrics.lossLabel }}</div>
           <svg viewBox="0 0 420 190" class="w-full" role="img" :aria-label="t.metrics.lossLabel">
@@ -198,7 +204,6 @@ const splits = computed(() => {
           </svg>
         </div>
 
-        <!-- F1 SVG -->
         <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
           <div class="mb-2 text-xs font-semibold text-slate-700">{{ t.metrics.f1Label }}</div>
           <svg viewBox="0 0 420 190" class="w-full" role="img" :aria-label="t.metrics.f1Label">
@@ -221,23 +226,19 @@ const splits = computed(() => {
       </div>
     </section>
 
-    <!-- Retrieval Comparison & Dataset Splits -->
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="inline-flex items-center gap-2 text-base font-semibold text-slate-900">
+          <UiTooltip :text="t.tips.retrievalChart" position="right">
+            <h3 class="inline-flex items-center gap-2 text-base font-semibold text-slate-900 underline decoration-slate-300 decoration-dotted underline-offset-4">
               <BarChart3 class="h-4 w-4 text-legal-900" aria-hidden="true" />
               {{ t.metrics.retrievalTitle }}
             </h3>
-            <p class="mt-0.5 text-xs text-slate-600">
-              {{ t.metrics.retrievalDesc.replace('{n}', String(evalData.queries || 20)) }}
-            </p>
-          </div>
+          </UiTooltip>
           <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-700">
             <span class="inline-flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-slate-800" />BM25</span>
-            <span class="inline-flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-sky-500" />Dense E5</span>
-            <span class="inline-flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-legal-900" />Hybrid RRF</span>
+            <span class="inline-flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-sky-500" />E5</span>
+            <span class="inline-flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-legal-900" />RRF</span>
           </div>
         </div>
 
@@ -264,10 +265,12 @@ const splits = computed(() => {
         </div>
       </section>
 
-      <!-- Dataset Splits -->
       <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-5">
-        <h3 class="text-base font-semibold text-slate-900">{{ t.metrics.splitsTitle }}</h3>
-        <p class="mt-0.5 text-xs text-slate-600">{{ t.metrics.splitsDesc }}</p>
+        <UiTooltip :text="t.tips.splitsChart" position="top">
+          <h3 class="inline-block text-base font-semibold text-slate-900 underline decoration-slate-300 decoration-dotted underline-offset-4">
+            {{ t.metrics.splitsTitle }}
+          </h3>
+        </UiTooltip>
 
         <div class="mt-5 space-y-6">
           <div

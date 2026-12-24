@@ -14,6 +14,7 @@ import {
 } from 'lucide-vue-next'
 import { resolveExternalDocUrl } from '../api/client'
 import { t } from '../i18n'
+import UiTooltip from './UiTooltip.vue'
 
 const props = defineProps({
   result: {
@@ -84,7 +85,6 @@ function toggleClause(idx) {
 
 <template>
   <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-    <!-- Verdict Header Banner -->
     <div class="border-b p-5 sm:p-6" :class="tone.bannerCls">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="flex items-start gap-3">
@@ -99,12 +99,11 @@ function toggleClause(idx) {
               >
                 {{ result.behavior }}
               </span>
-              <span
-                v-if="isSample"
-                class="inline-flex items-center rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700"
-              >
-                {{ t.text.sampleBadge }}
-              </span>
+              <UiTooltip v-if="isSample" :text="t.tips.sampleBadge" position="top">
+                <span class="inline-flex items-center rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                  {{ t.text.sampleBadge }}
+                </span>
+              </UiTooltip>
             </div>
             <p class="mt-2 text-sm leading-relaxed text-slate-800">
               {{ result.claim }}
@@ -112,18 +111,17 @@ function toggleClause(idx) {
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-600">
           <span v-if="result.as_of" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1">
             <Calendar class="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
             <span class="tabular-nums">{{ result.as_of }}</span>
           </span>
-          <span
-            v-if="result.best?.confidence !== undefined"
-            class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-800"
-          >
-            <Scale class="h-3.5 w-3.5 text-legal-900" aria-hidden="true" />
-            <span class="tabular-nums">{{ t.verdict.nliConfidence }}: {{ (result.best.confidence * 100).toFixed(1) }}%</span>
-          </span>
+          <UiTooltip v-if="result.best?.confidence !== undefined" :text="t.tips.confidence" position="left">
+            <span class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-800">
+              <Scale class="h-3.5 w-3.5 text-legal-900" aria-hidden="true" />
+              <span class="tabular-nums">{{ t.verdict.nliConfidence }}: {{ (result.best.confidence * 100).toFixed(1) }}%</span>
+            </span>
+          </UiTooltip>
         </div>
       </div>
 
@@ -133,14 +131,13 @@ function toggleClause(idx) {
       </div>
     </div>
 
-    <!-- Body -->
     <div class="space-y-6 p-5 sm:p-6">
-      <!-- Compound claim sub-results (AND logic) -->
       <section v-if="result.sub_results && result.sub_results.length > 1" class="space-y-3">
-        <div>
-          <h4 class="text-sm font-semibold text-slate-900">{{ t.verdict.clausesHeading }}</h4>
-          <p class="mt-0.5 text-xs text-slate-600">{{ t.verdict.clausesDesc }}</p>
-        </div>
+        <UiTooltip :text="t.tips.clauses" position="right">
+          <h4 class="inline-block text-sm font-semibold text-slate-900 underline decoration-slate-300 decoration-dotted underline-offset-4">
+            {{ t.verdict.clausesHeading }}
+          </h4>
+        </UiTooltip>
 
         <div class="space-y-2.5">
           <div
@@ -185,6 +182,7 @@ function toggleClause(idx) {
               <button
                 v-if="sr.source_document"
                 type="button"
+                :title="t.tips.openSource"
                 class="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left transition-colors duration-200 hover:border-legal-900/40 hover:bg-blue-50/40"
                 @click="emit('open-source', sr.source_document)"
               >
@@ -209,30 +207,34 @@ function toggleClause(idx) {
         </div>
       </section>
 
-      <!-- Main Citation & NLI Distribution -->
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div class="space-y-4 lg:col-span-7">
           <div class="flex items-center justify-between gap-2">
             <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-600">
               {{ t.verdict.primaryCitation }}
             </h4>
-            <span
+            <UiTooltip
               v-if="result.source_document"
-              class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium"
-              :class="
-                hasExternalUrl(result.source_document)
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border-slate-200 bg-slate-100 text-slate-600'
-              "
+              :text="hasExternalUrl(result.source_document) ? t.tips.sourceLinked : t.tips.sourcePending"
+              position="left"
             >
-              {{ hasExternalUrl(result.source_document) ? t.verdict.sourceLinked : t.verdict.sourcePending }}
-            </span>
+              <span
+                class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium"
+                :class="
+                  hasExternalUrl(result.source_document)
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                    : 'border-slate-200 bg-slate-100 text-slate-600'
+                "
+              >
+                {{ hasExternalUrl(result.source_document) ? t.verdict.sourceLinked : t.verdict.sourcePending }}
+              </span>
+            </UiTooltip>
           </div>
 
-          <!-- Clickable Source Document Card -->
           <button
             v-if="result.source_document"
             type="button"
+            :title="t.tips.openSource"
             class="group block w-full rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-left transition-colors duration-200 hover:border-legal-900/50 hover:bg-blue-50/30"
             @click="emit('open-source', result.source_document)"
           >
@@ -265,7 +267,6 @@ function toggleClause(idx) {
             </p>
           </button>
 
-          <!-- Matched Keywords -->
           <div v-if="result.best?.matched" class="space-y-2">
             <div class="text-xs font-medium text-slate-600">{{ t.verdict.matchedKeywords }}</div>
             <div class="flex flex-wrap gap-1.5">
@@ -283,14 +284,17 @@ function toggleClause(idx) {
           </div>
         </div>
 
-        <!-- Right column: NLI Probabilities & Retrieval Scores -->
         <div class="space-y-4 lg:col-span-5">
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
             <div class="mb-3 flex items-center justify-between">
               <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-600">
                 {{ t.verdict.nliDistribution }}
               </h4>
-              <span class="text-[11px] text-slate-500">{{ t.verdict.tempNote }}</span>
+              <UiTooltip :text="t.tips.calibrated" position="left">
+                <span class="text-[11px] text-slate-500 underline decoration-slate-300 decoration-dotted underline-offset-2">
+                  {{ t.verdict.calibratedTag }}
+                </span>
+              </UiTooltip>
             </div>
 
             <div class="space-y-3">
@@ -326,7 +330,7 @@ function toggleClause(idx) {
                 </div>
               </div>
               <div>
-                <div class="text-[11px] text-slate-500">Dense E5</div>
+                <div class="text-[11px] text-slate-500">E5</div>
                 <div class="tabular-nums text-xs font-semibold text-slate-900">
                   {{ Number(result.best.faiss_score || 0).toFixed(3) }}
                 </div>
@@ -336,11 +340,10 @@ function toggleClause(idx) {
         </div>
       </div>
 
-      <!-- Expandable Legal Checks & Alternatives -->
       <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
         <details class="rounded-xl border border-slate-200 bg-white px-4 py-3">
-          <summary class="flex items-center justify-between text-xs font-semibold text-slate-800">
-            <span>{{ t.verdict.conditions }} ({{ result.conditions?.length || 0 }})</span>
+          <summary :title="t.tips.conditions" class="flex items-center justify-between text-xs font-semibold text-slate-800">
+            <span>{{ t.verdict.conditions }} · {{ result.conditions?.length || 0 }}</span>
           </summary>
           <p class="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-slate-600">
             {{ result.conditions?.length ? result.conditions.join('\n• ') : t.verdict.noDataFound }}
@@ -348,10 +351,10 @@ function toggleClause(idx) {
         </details>
 
         <details class="rounded-xl border border-slate-200 bg-white px-4 py-3">
-          <summary class="flex items-center justify-between text-xs font-semibold text-slate-800">
+          <summary :title="t.tips.exceptions" class="flex items-center justify-between text-xs font-semibold text-slate-800">
             <span class="inline-flex items-center gap-1.5">
               <ShieldAlert class="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-              {{ t.verdict.exceptions }} ({{ result.exceptions?.length || 0 }})
+              {{ t.verdict.exceptions }} · {{ result.exceptions?.length || 0 }}
             </span>
           </summary>
           <p class="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-slate-600">
@@ -360,7 +363,6 @@ function toggleClause(idx) {
         </details>
       </div>
 
-      <!-- Alternative Citations -->
       <section v-if="result.alternatives && result.alternatives.length > 1" class="space-y-2.5 border-t border-slate-200 pt-5">
         <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-600">
           {{ t.verdict.alternatives }}
@@ -370,6 +372,7 @@ function toggleClause(idx) {
             v-for="(alt, idx) in result.alternatives.slice(1)"
             :key="idx"
             type="button"
+            :title="t.tips.openSource"
             class="flex items-start justify-between gap-2.5 rounded-xl border border-slate-200 bg-white p-3.5 text-left transition-colors duration-200 hover:border-legal-900/40 hover:bg-slate-50"
             @click="emit('open-source', alt.source_document || result.source_document)"
           >

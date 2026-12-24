@@ -11,9 +11,10 @@ import {
 import { verifyText } from '../api/client'
 import { QUICK_EXAMPLES, buildSampleTextResponse } from '../data/samplePreview'
 import { t } from '../i18n'
+import UiTooltip from './UiTooltip.vue'
 import VerdictCard from './VerdictCard.vue'
 
-const props = defineProps({
+defineProps({
   modelLoaded: {
     type: Boolean,
     default: false,
@@ -67,20 +68,21 @@ function clearResults() {
 
 <template>
   <div class="space-y-6">
-    <!-- Input Card -->
     <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div class="mb-2 flex items-center justify-between gap-3">
         <label for="legal-claim-input" class="text-sm font-semibold text-slate-900">
           {{ t.text.label }}
         </label>
-        <button
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900"
-          @click="showSettings = !showSettings"
-        >
-          <SlidersHorizontal class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{{ t.text.settingsToggle }}</span>
-        </button>
+        <UiTooltip :text="t.tips.settingsToggle" position="left">
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900"
+            @click="showSettings = !showSettings"
+          >
+            <SlidersHorizontal class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{{ t.text.settingsToggle }}</span>
+          </button>
+        </UiTooltip>
       </div>
 
       <textarea
@@ -91,41 +93,46 @@ function clearResults() {
         :placeholder="t.text.placeholder"
       />
 
-      <!-- Quick Examples -->
       <div class="mt-3 flex flex-wrap items-center gap-2">
         <span class="text-xs font-medium text-slate-500">{{ t.text.quickExamples }}</span>
         <button
           v-for="(ex, i) in QUICK_EXAMPLES"
           :key="i"
           type="button"
-          class="max-w-full truncate rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-700 transition-colors duration-200 hover:border-legal-900/40 hover:bg-blue-50/50 hover:text-legal-900 sm:max-w-[310px]"
+          :title="ex"
+          class="max-w-full truncate rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-700 transition-colors duration-200 hover:border-legal-900/40 hover:bg-blue-50/50 hover:text-legal-900 sm:max-w-[300px]"
           @click="pickExample(ex)"
         >
           {{ ex }}
         </button>
       </div>
 
-      <!-- Retrieval Settings Drawer -->
       <div
         v-if="showSettings"
         class="mt-4 grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3"
       >
         <div>
-          <label for="as-of-input" class="mb-1 block text-xs font-medium text-slate-700">
-            {{ t.text.asOf }}
-          </label>
+          <UiTooltip :text="t.tips.asOf" position="top">
+            <label for="as-of-input" class="mb-1 inline-block text-xs font-medium text-slate-700 underline decoration-slate-300 decoration-dotted underline-offset-4">
+              {{ t.text.asOf }}
+            </label>
+          </UiTooltip>
           <input
             id="as-of-input"
             v-model="asOf"
             type="date"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900"
+            class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900"
           />
         </div>
         <div>
-          <label for="topk-input" class="mb-1 flex items-center justify-between text-xs font-medium text-slate-700">
-            <span>{{ t.text.topK }}</span>
+          <div class="mb-1 flex items-center justify-between text-xs font-medium text-slate-700">
+            <UiTooltip :text="t.tips.topK" position="top">
+              <label for="topk-input" class="underline decoration-slate-300 decoration-dotted underline-offset-4">
+                {{ t.text.topK }}
+              </label>
+            </UiTooltip>
             <span class="tabular-nums font-semibold text-legal-900">{{ topK }}</span>
-          </label>
+          </div>
           <input
             id="topk-input"
             v-model.number="topK"
@@ -133,14 +140,18 @@ function clearResults() {
             min="1"
             max="10"
             step="1"
-            class="mt-2 w-full accent-legal-900"
+            class="mt-2.5 w-full accent-legal-900"
           />
         </div>
         <div>
-          <label for="alpha-input" class="mb-1 flex items-center justify-between text-xs font-medium text-slate-700">
-            <span>{{ t.text.alphaDense }}</span>
+          <div class="mb-1 flex items-center justify-between text-xs font-medium text-slate-700">
+            <UiTooltip :text="t.tips.alphaDense" position="top">
+              <label for="alpha-input" class="underline decoration-slate-300 decoration-dotted underline-offset-4">
+                {{ t.text.alphaDense }}
+              </label>
+            </UiTooltip>
             <span class="tabular-nums font-semibold text-legal-900">{{ Number(alphaDense).toFixed(2) }}</span>
-          </label>
+          </div>
           <input
             id="alpha-input"
             v-model.number="alphaDense"
@@ -148,54 +159,55 @@ function clearResults() {
             min="0"
             max="1"
             step="0.05"
-            class="mt-2 w-full accent-legal-900"
+            class="mt-2.5 w-full accent-legal-900"
           />
-          <p class="mt-1 text-[11px] text-slate-500">{{ t.text.alphaHint }}</p>
         </div>
       </div>
 
-      <!-- Actions Row -->
       <div class="mt-5 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          :disabled="loading || !textInput.trim()"
-          class="inline-flex items-center gap-2 rounded-xl bg-legal-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-legal-800 disabled:cursor-not-allowed disabled:opacity-60"
-          @click="runVerification"
-        >
-          <Loader2 v-if="loading" class="h-4 w-4 animate-spin" aria-hidden="true" />
-          <Search v-else class="h-4 w-4" aria-hidden="true" />
-          <span>{{ loading ? t.text.verifying : t.text.verifyBtn }}</span>
-        </button>
+        <UiTooltip :text="t.tips.verifyText" position="top">
+          <button
+            type="button"
+            :disabled="loading || !textInput.trim()"
+            class="inline-flex items-center gap-2 rounded-xl bg-legal-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-legal-800 disabled:cursor-not-allowed disabled:opacity-60"
+            @click="runVerification"
+          >
+            <Loader2 v-if="loading" class="h-4 w-4 animate-spin" aria-hidden="true" />
+            <Search v-else class="h-4 w-4" aria-hidden="true" />
+            <span>{{ loading ? t.text.verifying : t.text.verifyBtn }}</span>
+          </button>
+        </UiTooltip>
 
-        <button
-          type="button"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-200 hover:bg-slate-50"
-          @click="loadSamplePreview"
-        >
-          <Sparkles class="h-4 w-4 text-legal-900" aria-hidden="true" />
-          <span>{{ t.text.sampleBtn }}</span>
-        </button>
+        <UiTooltip :text="t.tips.samplePreview" position="top">
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-200 hover:bg-slate-50"
+            @click="loadSamplePreview"
+          >
+            <Sparkles class="h-4 w-4 text-legal-900" aria-hidden="true" />
+            <span>{{ t.text.sampleBtn }}</span>
+          </button>
+        </UiTooltip>
 
-        <button
-          v-if="response"
-          type="button"
-          class="ml-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900"
-          @click="clearResults"
-        >
-          <Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{{ t.text.clearBtn }}</span>
-        </button>
+        <UiTooltip v-if="response" :text="t.tips.clearResults" position="left">
+          <button
+            type="button"
+            class="ml-auto inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900"
+            @click="clearResults"
+          >
+            <Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{{ t.text.clearBtn }}</span>
+          </button>
+        </UiTooltip>
       </div>
 
-      <!-- Standby notice when backend model checkpoint isn't loaded -->
-      <div
+      <p
         v-if="!modelLoaded && !response && !errorMsg"
-        class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600"
+        class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-600"
       >
         {{ t.text.standbyNotice }}
-      </div>
+      </p>
 
-      <!-- Error banner -->
       <div
         v-if="errorMsg"
         class="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
@@ -209,13 +221,12 @@ function clearResults() {
       </div>
     </section>
 
-    <!-- Results List -->
     <section v-if="response && response.results?.length" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h3 class="text-base font-semibold text-slate-900">
           {{ t.text.resultsHeading }}
         </h3>
-        <span class="text-xs font-medium text-slate-600">
+        <span class="tabular-nums text-xs font-medium text-slate-600">
           {{ response.claim_count }} {{ t.text.claimsFound }}
         </span>
       </div>
