@@ -1,7 +1,7 @@
 # VietLaw Verifier
 
 **Hệ thống Kiểm chứng Tính Pháp lý Đa phương thức cho Pháp luật Việt Nam**  
-*(Backend FastAPI · Giao diện SPA Vue 3 + Tailwind CSS · Truy xuất lai Hybrid Retrieval · Dual-Transformer NLI · Vietnamese OCR)*
+_(Backend FastAPI · Giao diện SPA Vue 3 + Tailwind CSS · Truy xuất lai Hybrid Retrieval · Dual-Transformer NLI · Vietnamese OCR)_
 
 [![Python](https://img.shields.io/badge/Python-3.12-1e3a8a.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.4%2B-ee4c2c.svg)](https://pytorch.org/)
@@ -11,7 +11,7 @@
 
 **VietLaw Verifier** giúp người dùng kiểm tra xem một nhận định về pháp luật Việt Nam - dạng câu đơn, câu ghép, đoạn văn, bài báo hay ảnh chụp / infographic - là **đúng**, **sai** hay **chưa đủ căn cứ** theo văn bản luật. Thay vì chỉ trả lời "Đúng/Sai" khô khan, hệ thống truy xuất chính xác đến từng **Điều / Khoản / Điểm**, kết hợp **kiểm tra quy tắc an toàn** với **mô hình học sâu đã hiệu chỉnh xác suất**, và cho phép bấm vào từng thẻ trích dẫn để mở **cửa sổ nổi (modal)** xem thông tin tài liệu gốc.
 
-> **Thiết kế repository gọn nhẹ:** Các file luật gốc `.docx`, trọng số mô hình (`.pth`, `.safetensors`) và chỉ mục tìm kiếm nhị phân (`.index`, `.pkl`) **không** được đẩy lên GitHub. Tài liệu gốc sẽ được lưu riêng bên ngoài (ví dụ trên DB/kho tệp của web Vercel Portfolio) và liên kết tự động qua biến môi trường để cửa sổ nổi trên giao diện có thể mở thẳng file.
+> **Lưu ý về dữ liệu:** Các tệp luật gốc `.docx`, trọng số mô hình (`.pth`, `.safetensors`) và chỉ mục tìm kiếm nhị phân (`.index`, `.pkl`) không được lưu trực tiếp trong repository để giữ dự án gọn nhẹ. Nguồn văn bản gốc có thể được lưu trữ độc lập và liên kết tự động qua biến môi trường để mở trực tiếp từ giao diện web.
 
 ---
 
@@ -23,7 +23,7 @@
 4. [Biểu đồ Trực quan hóa & Kết quả Thực nghiệm](#4-biểu-đồ-trực-quan-hóa--kết-quả-thực-nghiệm)
 5. [Cấu trúc Thư mục & Giải thích Chi tiết Mã nguồn](#5-cấu-trúc-thư-mục--giải-thích-chi-tiết-mã-nguồn)
 6. [Đặc tả REST API (FastAPI)](#6-đặc-tả-rest-api-fastapi)
-7. [Giao diện SPA Vue 3 + Tailwind CSS & Cửa sổ nổi tài liệu gốc](#7-giao-diện-spa-vue-3--tailwind-css--cửa-sổ-nổi-tài-liệu-gốc)
+7. [Giao diện Web (Vue 3 + Tailwind CSS)](#7-giao-diện-web-vue-3--tailwind-css)
 8. [Hướng dẫn Cài đặt, Chạy thử, Huấn luyện & Kiểm thử](#8-hướng-dẫn-cài-đặt-chạy-thử-huấn-luyện--kiểm-thử)
 9. [Bảng Biến môi trường](#9-bảng-biến-môi-trường)
 10. [Giấy phép](#10-giấy-phép)
@@ -33,95 +33,90 @@
 ## 1. Bài toán & 3 nhãn kiểm chứng
 
 Việc kiểm chứng pháp luật Việt Nam bằng AI khó ở hai điểm:
-1. **Rất nhạy với từng từ nhỏ:** Chỉ cần khác chủ thể (*người lái xe* vs *người được chở*), khác một con số tiền phạt, hoặc thêm/bớt từ *"không được"* là ý nghĩa pháp lý đã đảo ngược hoàn toàn.
+
+1. **Rất nhạy với từng từ nhỏ:** Chỉ cần khác chủ thể (_người lái xe_ vs _người được chở_), khác một con số tiền phạt, hoặc thêm/bớt từ _"không được"_ là ý nghĩa pháp lý đã đảo ngược hoàn toàn.
 2. **Mô hình AI dễ "tự tin quá mức":** Một mạng nơ-ron có thể đoán độ tin cậy 99% cho một câu hỏi thiếu dữ kiện hoặc bỏ sót ngoại lệ ở khoản khác.
 
 Vì vậy, VietLaw Verifier phân loại mọi nhận định thành **3 nhãn trung thực và an toàn**:
 
-| Nhãn (ID) | Tên hiển thị | Ý nghĩa dễ hiểu |
-| :--- | :--- | :--- |
-| **Lớp `0`** | **Sai so với căn cứ** | Nhận định mâu thuẫn với điều khoản luật (ngược cực tính được/cấm, đảo chủ thể, sai số liệu, hoặc nêu hành vi bị cấm là hợp pháp). |
-| **Lớp `1`** | **Đúng so với căn cứ** | Nhận định phù hợp trực tiếp với nội dung điều khoản luật truy xuất được. |
-| **Lớp `2`** | **Chưa đủ căn cứ** | Thiếu điều khoản khớp, dữ liệu bị cắt gọn, có căn cứ trái chiều, chưa rõ ngoại lệ, hoặc độ tin cậy NLI dưới ngưỡng an toàn. |
+| Nhãn (ID)   | Tên hiển thị           | Ý nghĩa dễ hiểu                                                                                                                   |
+| :---------- | :--------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| **Lớp `0`** | **Sai so với căn cứ**  | Nhận định mâu thuẫn với điều khoản luật (ngược cực tính được/cấm, đảo chủ thể, sai số liệu, hoặc nêu hành vi bị cấm là hợp pháp). |
+| **Lớp `1`** | **Đúng so với căn cứ** | Nhận định phù hợp trực tiếp với nội dung điều khoản luật truy xuất được.                                                          |
+| **Lớp `2`** | **Chưa đủ căn cứ**     | Thiếu điều khoản khớp, dữ liệu bị cắt gọn, có căn cứ trái chiều, chưa rõ ngoại lệ, hoặc độ tin cậy NLI dưới ngưỡng an toàn.       |
 
 ---
 
 ## 2. Kiến trúc Hệ thống
 
 ```mermaid
-flowchart TD
-    A["Đầu vào người dùng (Văn bản hoặc Ảnh / Infographic)"] --> B{"Có phải hình ảnh?"}
-    B -- "Có" --> C["VietnameseOCREngine (VietOCR / 3-Pass EasyOCR) + Dò dấu X đỏ"]
-    B -- "Không" --> D["Tách câu ghép theo logic AND (split_compound_claim)"]
-    C --> D
-    D --> E["Tầng 1: HybridLegalRetriever - BM25 (75%) + FAISS Dense E5 (25%) + RRF"]
-    E --> F["Tầng 2: LegalReranker (BAAI/bge-reranker-v2-m3, tùy chọn Top-15)"]
-    F --> G["Tầng 3: LegalMultimodalVerifier (E5 + PhoBERT + ResNet18) + Temperature Scaling (logits / T)"]
-    G --> H["Lớp quy tắc an toàn (direct / signal / obligation / ngày hiệu lực)"]
-    H --> I["FastAPI JSON (kèm metadata source_document)"]
-    I --> J["Vue 3 + Tailwind SPA (3 màn hình + Cửa sổ nổi xem tài liệu gốc)"]
+flowchart LR
+    A["1. Đầu vào<br/>Văn bản / Ảnh"] --> B["2. Tiền xử lý<br/>OCR tiếng Việt<br/>& tách câu AND"]
+    B --> C["3. Truy xuất lai<br/>BM25 (75%) + E5 (25%)<br/>RRF & Reranker"]
+    C --> D["4. Kiểm chứng<br/>E5 + PhoBERT + ResNet18<br/>& quy tắc an toàn"]
+    D --> E["5. Phản hồi<br/>FastAPI JSON<br/>& Vue 3 SPA"]
 ```
 
 ---
 
 ## 3. Giải thích Thuật ngữ Dễ hiểu
 
-| Thuật ngữ | Giải thích thân thiện |
-| :--- | :--- |
-| **NLI (Natural Language Inference - Suy luận ngôn ngữ tự nhiên)** | Bài toán so sánh hai đoạn văn - **nhận định** (câu người dùng nhập) và **tiền đề** (điều khoản luật) - để xem luật *ủng hộ*, *bác bỏ*, hay *trung lập* với nhận định đó. |
-| **BM25 (Tìm kiếm từ khóa)** | Thuật toán tìm kiếm truyền thống rất mạnh khi cần khớp chính xác từ khóa, số hiệu văn bản (vd: `36/2024/QH15`) và số tiền (vd: `30.000.000 VND`). |
-| **FAISS Dense Search (Tìm kiếm ngữ nghĩa)** | Thư viện tìm kiếm vector (`faiss`) so sánh *ý nghĩa* của câu thay vì chỉ khớp mặt chữ, sử dụng vector biểu diễn từ mô hình **E5**. |
-| **RRF (Reciprocal Rank Fusion)** | Công thức gộp hai danh sách xếp hạng (BM25 + FAISS) công bằng bằng cách cộng `1 / (rrf_k + thứ hạng)`, giúp điều khoản đứng cao ở một hoặc cả hai bên đều được ưu tiên. |
-| **Cross-Encoder Reranker** | Bộ đọc tầng 2 (`BAAI/bge-reranker-v2-m3`) đọc *đồng thời* câu hỏi và từng đoạn luật trong Top-15 để chấm lại điểm và đẩy đúng Khoản/Điểm lên hạng 1. |
-| **Dual-Transformer Fusion** | Kiến trúc phân loại kết hợp **2 mô hình ngôn ngữ song song**: **Multilingual-E5** (giỏi so khớp cặp câu) và **PhoBERT-base-v2** (hiểu sâu từ ghép tiếng Việt), ghép cùng đặc trưng ảnh từ **ResNet18**. |
-| **Cross-Modal Attention & Fusion Gate** | Cơ chế giúp phần văn bản "chú ý" đúng vào tín hiệu thị giác trong ảnh (như dấu `X` đỏ biểu thị hành vi cấm) và tự điều chỉnh trọng số pha trộn giữa chữ và ảnh. |
-| **Focal Loss** | Hàm mất mát giúp mô hình giảm bớt sự tập trung vào các câu "quá dễ", dồn sức học những câu khó (như đảo chủ thể hoặc đổi 1 chữ phủ định). |
-| **Temperature Scaling (Hiệu chỉnh nhiệt độ)** | Bước hiệu chỉnh xác suất sau khi train: chia điểm thô (`logits`) cho một con số `T` học được trên tập Validation (**`T = 0.6964`**) trước khi đưa qua `softmax`, giúp phần trăm độ tin cậy sát thực tế hơn. |
-| **Logic AND cho câu ghép** | Với câu ghép như *"đội mũ bảo hiểm VÀ vượt đèn đỏ là hợp pháp"*, hệ thống tách thành 2 vế kiểm tra riêng. Theo logic `AND`, chỉ cần **1 vế sai** thì cả câu bị kết luận là **Sai**. |
-| **Vietnamese OCR** | Công nghệ nhận diện chữ tiếng Việt có dấu trên ảnh/infographic. Hệ thống ưu tiên `VietOCR`; nếu thiếu sẽ tự chuyển sang `EasyOCR` 3 chế độ tăng tương phản và sửa lỗi chính tả pháp lý phổ biến. |
-| **Group Split theo `article_id`** | Cách chia dữ liệu Train / Validation / Test theo **từng Điều luật** để tránh một Điều bị tách ra nằm cả ở tập học lẫn tập thi (chống rò rỉ dữ liệu / data leak). |
-| **Hard Negative Mining** | Kỹ thuật tìm các điều khoản "gây nhiễu" có nội dung rất giống điều luật đúng (nhưng khác Điều) để huấn luyện AI phân biệt kỹ hơn. |
+| Thuật ngữ                                                         | Giải thích thân thiện                                                                                                                                                                                       |
+| :---------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **NLI (Natural Language Inference - Suy luận ngôn ngữ tự nhiên)** | Bài toán so sánh hai đoạn văn - **nhận định** (câu người dùng nhập) và **tiền đề** (điều khoản luật) - để xem luật _ủng hộ_, _bác bỏ_, hay _trung lập_ với nhận định đó.                                    |
+| **BM25 (Tìm kiếm từ khóa)**                                       | Thuật toán tìm kiếm truyền thống rất mạnh khi cần khớp chính xác từ khóa, số hiệu văn bản (vd: `36/2024/QH15`) và số tiền (vd: `30.000.000 VND`).                                                           |
+| **FAISS Dense Search (Tìm kiếm ngữ nghĩa)**                       | Thư viện tìm kiếm vector (`faiss`) so sánh _ý nghĩa_ của câu thay vì chỉ khớp mặt chữ, sử dụng vector biểu diễn từ mô hình **E5**.                                                                          |
+| **RRF (Reciprocal Rank Fusion)**                                  | Công thức gộp hai danh sách xếp hạng (BM25 + FAISS) công bằng bằng cách cộng `1 / (rrf_k + thứ hạng)`, giúp điều khoản đứng cao ở một hoặc cả hai bên đều được ưu tiên.                                     |
+| **Cross-Encoder Reranker**                                        | Bộ đọc tầng 2 (`BAAI/bge-reranker-v2-m3`) đọc _đồng thời_ câu hỏi và từng đoạn luật trong Top-15 để chấm lại điểm và đẩy đúng Khoản/Điểm lên hạng 1.                                                        |
+| **Dual-Transformer Fusion**                                       | Kiến trúc phân loại kết hợp **2 mô hình ngôn ngữ song song**: **Multilingual-E5** (giỏi so khớp cặp câu) và **PhoBERT-base-v2** (hiểu sâu từ ghép tiếng Việt), ghép cùng đặc trưng ảnh từ **ResNet18**.     |
+| **Cross-Modal Attention & Fusion Gate**                           | Cơ chế giúp phần văn bản "chú ý" đúng vào tín hiệu thị giác trong ảnh (như dấu `X` đỏ biểu thị hành vi cấm) và tự điều chỉnh trọng số pha trộn giữa chữ và ảnh.                                             |
+| **Focal Loss**                                                    | Hàm mất mát giúp mô hình giảm bớt sự tập trung vào các câu "quá dễ", dồn sức học những câu khó (như đảo chủ thể hoặc đổi 1 chữ phủ định).                                                                   |
+| **Temperature Scaling (Hiệu chỉnh nhiệt độ)**                     | Bước hiệu chỉnh xác suất sau khi train: chia điểm thô (`logits`) cho một con số `T` học được trên tập Validation (**`T = 0.6964`**) trước khi đưa qua `softmax`, giúp phần trăm độ tin cậy sát thực tế hơn. |
+| **Logic AND cho câu ghép**                                        | Với câu ghép như _"đội mũ bảo hiểm VÀ vượt đèn đỏ là hợp pháp"_, hệ thống tách thành 2 vế kiểm tra riêng. Theo logic `AND`, chỉ cần **1 vế sai** thì cả câu bị kết luận là **Sai**.                         |
+| **Vietnamese OCR**                                                | Công nghệ nhận diện chữ tiếng Việt có dấu trên ảnh/infographic. Hệ thống ưu tiên `VietOCR`; nếu thiếu sẽ tự chuyển sang `EasyOCR` 3 chế độ tăng tương phản và sửa lỗi chính tả pháp lý phổ biến.            |
+| **Group Split theo `article_id`**                                 | Cách chia dữ liệu Train / Validation / Test theo **từng Điều luật** để tránh một Điều bị tách ra nằm cả ở tập học lẫn tập thi (chống rò rỉ dữ liệu / data leak).                                            |
+| **Hard Negative Mining**                                          | Kỹ thuật tìm các điều khoản "gây nhiễu" có nội dung rất giống điều luật đúng (nhưng khác Điều) để huấn luyện AI phân biệt kỹ hơn.                                                                           |
 
 ---
 
 ## 4. Biểu đồ Trực quan hóa & Kết quả Thực nghiệm
 
-Toàn bộ biểu đồ được lưu trong thư mục `reports/figures/` (chỉ chứa file ảnh biểu đồ `.png`, **không** chứa slide hay báo cáo `.pptx`/`.docx`/`.tex`).
+Các biểu đồ phân tích dữ liệu, quá trình huấn luyện và đánh giá mô hình được tổng hợp tại thư mục `reports/figures/`.
 
 ### 4.1. Thống kê Kho luật & Cân bằng Dữ liệu
 
-| Phân bố số lượng chunk theo văn bản DOCX gốc | Phân bố 3 lớp NLI & kỹ thuật tạo mẫu |
-| :---: | :---: |
+|                         Phân bố số lượng chunk theo văn bản DOCX gốc                          |                     Phân bố 3 lớp NLI & kỹ thuật tạo mẫu                      |
+| :-------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------: |
 | ![Top văn bản DOCX luật gốc theo số lượng chunk](reports/figures/01_eda_luat_docx_chunks.png) | ![Phân bố 3 lớp NLI và nguồn tạo mẫu](reports/figures/02_eda_nli_balance.png) |
 
 ### 4.2. Quá trình Huấn luyện & Đánh giá Phân loại NLI
 
-| Đường cong huấn luyện (Loss, Accuracy, Macro-F1, LR) | Ma trận nhầm lẫn chuẩn hóa trên tập Test |
-| :---: | :---: |
+|                Đường cong huấn luyện (Loss, Accuracy, Macro-F1, LR)                 |                 Ma trận nhầm lẫn chuẩn hóa trên tập Test                 |
+| :---------------------------------------------------------------------------------: | :----------------------------------------------------------------------: |
 | ![Đường cong huấn luyện Dual-Transformer NLI](reports/figures/train_nli_curves.png) | ![Ma trận nhầm lẫn chuẩn hóa](reports/figures/eval_confusion_matrix.png) |
 
-| Đường cong ROC-AUC theo từng lớp kiểm chứng | Độ chính xác theo từng dạng tình huống kiểm thử |
-| :---: | :---: |
+|        Đường cong ROC-AUC theo từng lớp kiểm chứng         |                   Độ chính xác theo từng dạng tình huống kiểm thử                   |
+| :--------------------------------------------------------: | :---------------------------------------------------------------------------------: |
 | ![Đường cong ROC-AUC](reports/figures/eval_roc_curves.png) | ![Độ chính xác theo dạng tình huống](reports/figures/eval_accuracy_by_mutation.png) |
 
 ### 4.3. So sánh Truy xuất Điều/Khoản luật & Phân bố Độ dài
 
-| So sánh BM25 vs FAISS Dense vs Hybrid RRF | Phân bố độ dài văn bản đầu vào |
-| :---: | :---: |
+|                   So sánh BM25 vs FAISS Dense vs Hybrid RRF                   |                       Phân bố độ dài văn bản đầu vào                       |
+| :---------------------------------------------------------------------------: | :------------------------------------------------------------------------: |
 | ![So sánh hiệu năng truy xuất](reports/figures/eval_retrieval_comparison.png) | ![Phân bố độ dài văn bản](reports/figures/03_eda_length_distributions.png) |
 
 <details>
 <summary><strong>Xem thêm biểu đồ lý thuyết & tham khảo (bấm để mở rộng)</strong></summary>
 
-| So sánh Hàm kích hoạt (ReLU / Tanh / GELU / SiLU / Mish) | So sánh Cross-Entropy & Focal Loss theo `gamma` |
-| :---: | :---: |
+|        So sánh Hàm kích hoạt (ReLU / Tanh / GELU / SiLU / Mish)        |           So sánh Cross-Entropy & Focal Loss theo `gamma`           |
+| :--------------------------------------------------------------------: | :-----------------------------------------------------------------: |
 | ![So sánh hàm kích hoạt](reports/figures/04_activation_comparison.png) | ![So sánh Focal Loss](reports/figures/05_focal_loss_comparison.png) |
 
-| Lịch trình Differential Learning Rate (Warm-up + Cosine Decay) | Minh họa cân bằng trọng số giữa FAISS Dense và BM25 |
-| :---: | :---: |
+| Lịch trình Differential Learning Rate (Warm-up + Cosine Decay)  |                  Minh họa cân bằng trọng số giữa FAISS Dense và BM25                  |
+| :-------------------------------------------------------------: | :-----------------------------------------------------------------------------------: |
 | ![Lịch trình Learning Rate](reports/figures/06_lr_schedule.png) | ![Minh họa cân bằng Hybrid Retrieval](reports/figures/07_hybrid_retrieval_fusion.png) |
 
-> *Lưu ý:* Ảnh `07_hybrid_retrieval_fusion.png` là biểu đồ minh họa ở phiên bản trước (`α = 0.65`); cấu hình hiện tại trong `src/model.py` đã được tinh chỉnh về **`ALPHA_DENSE = 0.25`** (ưu tiên 75% khớp từ khóa chính xác BM25 + 25% ngữ nghĩa Dense E5).
+> _Lưu ý:_ Ảnh `07_hybrid_retrieval_fusion.png` là biểu đồ minh họa ở phiên bản trước (`α = 0.65`); cấu hình hiện tại trong `src/model.py` đã được tinh chỉnh về **`ALPHA_DENSE = 0.25`** (ưu tiên 75% khớp từ khóa chính xác BM25 + 25% ngữ nghĩa Dense E5).
 
 </details>
 
@@ -129,19 +124,19 @@ Toàn bộ biểu đồ được lưu trong thư mục `reports/figures/` (chỉ
 
 - **Kho luật (`reports/preprocess_summary.json`):** **21** văn bản gốc · **3.217** Điều · **20.149** chunk thô · **19.667** chunk sạch đã lập chỉ mục.
 - **Tập dữ liệu chia theo `article_id` (chống rò rỉ):**
-  - Huấn luyện E5 Retriever: `6.247` train / `882` val / `871` test
-  - Huấn luyện NLI Verifier: `17.724` train / `2.437` val / `2.747` test
+    - Huấn luyện E5 Retriever: `6.247` train / `882` val / `871` test
+    - Huấn luyện NLI Verifier: `17.724` train / `2.437` val / `2.747` test
 - **Mô hình NLI tốt nhất (`reports/train_history.json`):**
-  - **Validation Macro-F1:** **`0.9572`** (`95.72%`)
-  - **Validation Accuracy:** **`0.9557`** (`95.57%`)
-  - **Nhiệt độ hiệu chỉnh (`Temperature`):** **`0.6964`** (tối ưu bằng L-BFGS trên Validation logits)
+    - **Validation Macro-F1:** **`0.9572`** (`95.72%`)
+    - **Validation Accuracy:** **`0.9557`** (`95.57%`)
+    - **Nhiệt độ hiệu chỉnh (`Temperature`):** **`0.6964`** (tối ưu bằng L-BFGS trên Validation logits)
 - **Đánh giá Truy xuất (`reports/legal_evaluation.json`, 20 truy vấn luật giao thông chuẩn):**
 
-| Phương pháp | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR@5 | Article@5 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **BM25 Only** | 0.30 | 0.35 | 0.45 | 0.45 | 0.3500 | **0.90** |
-| **Dense E5 Only** | 0.20 | 0.35 | 0.35 | 0.35 | 0.2583 | 0.75 |
-| **Hybrid RRF (α = 0.25)** | 0.25 | **0.40** | 0.40 | 0.45 | 0.3167 | **0.90** |
+| Phương pháp               | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR@5  | Article@5 |
+| :------------------------ | :------: | :------: | :------: | :-------: | :----: | :-------: |
+| **BM25 Only**             |   0.30   |   0.35   |   0.45   |   0.45    | 0.3500 | **0.90**  |
+| **Dense E5 Only**         |   0.20   |   0.35   |   0.35   |   0.35    | 0.2583 |   0.75    |
+| **Hybrid RRF (α = 0.25)** |   0.25   | **0.40** |   0.40   |   0.45    | 0.3167 | **0.90**  |
 
 ---
 
@@ -179,6 +174,8 @@ vietlaw-verifier/
 ├── tests/
 │   ├── test_core.py               # Kiểm thử đơn vị (tiền tệ, parse DOCX, quy tắc, loss, source_document)
 │   └── test_api.py                # Kiểm thử API FastAPI bằng TestClient
+├── docs/
+│   └── screenshots/               # Ảnh chụp màn hình giao diện web thực tế
 ├── reports/
 │   ├── figures/                   # 15 biểu đồ PNG trực quan hóa EDA, huấn luyện & đánh giá
 │   ├── preprocess_summary.json    # Thống kê tiền xử lý đã làm sạch đường dẫn cá nhân
@@ -193,34 +190,34 @@ vietlaw-verifier/
 
 ### Giải thích các Class & Hàm quan trọng
 
-| Tên Class / Hàm | Nằm tại | Chức năng dễ hiểu |
-| :--- | :--- | :--- |
-| `parse_articles()` / `parse_clauses()` | `src/legal_docx.py` | Đọc file luật `.docx` rồi tách theo cấu trúc *Chương → Điều → Khoản → Điểm*, luôn giữ phần lời dẫn của Khoản để Điểm ngắn không bị mất ngữ cảnh. |
-| `normalize_vietnamese_currency()` | `src/model.py` | Đưa mọi cách viết tiền tệ như `"30 triệu"`, `"30tr"`, `"30.000.000 đồng"`, `"500k"` về cùng một chuẩn `"30.000.000 VND"` (bỏ qua chữ `K` viết hoa như `4K`, `10K` để không nhầm đơn vị độ phân giải/nhiệt độ). |
-| `LegalMultimodalVerifier` | `src/model.py` | Mạng nơ-ron PyTorch kết hợp **E5**, **PhoBERT**, **ResNet18**, 6 chỉ báo thị giác, Cross-Modal Attention và Sigmoid Fusion Gate để dự đoán 3 lớp NLI. |
-| `HybridLegalRetriever` | `src/model.py` | Dựng và tìm kiếm trên cả chỉ mục **FAISS** (ngữ nghĩa) lẫn **BM25Okapi** (từ khóa), gộp điểm bằng RRF và cộng điểm ưu tiên khi câu hỏi nêu đích danh Điều/Khoản/số hiệu văn bản. |
-| `LegalReranker` | `src/model.py` | Bộ xếp hạng lại tầng 2 bằng Cross-Encoder (`BAAI/bge-reranker-v2-m3`) để chọn đúng Khoản/Điểm chính xác nhất từ Top-15 ứng viên (tự bỏ qua an toàn nếu không tải được). |
-| `VietnameseOCREngine` | `src/vietnamese_ocr.py` | Đọc chữ tiếng Việt từ ảnh/infographic: ưu tiên `VietOCR`, dự phòng 3 nhánh tăng tương phản của `EasyOCR` (`clean_rgb`, `clahe_lab`, `inverted_banner`) và sửa các lỗi mất dấu thường gặp. |
-| `load_system()` | `src/verifier.py` | Nạp checkpoint mô hình, giá trị `temperature` đã hiệu chỉnh, tokenizer (ưu tiên tokenizer E5 đã fine-tune), chỉ mục truy xuất và reranker vào một gói `sys_bundle`. |
-| `split_compound_claim()` | `src/verifier.py` | Tách câu ghép (nối bởi *"và"*, *"nhưng"*, *"còn"*, *"đồng thời"*) thành các mệnh đề độc lập, giữ nguyên chủ thể ở đầu câu và phần kết luận ở cuối câu. |
-| `direct_relation()` / `signal_relation()` / `obligation_relation()` | `src/verifier.py` | Các hàm kiểm tra quy tắc tường minh (so sánh cực tính trực tiếp, định nghĩa đèn đỏ/đèn xanh, nghĩa vụ đội mũ bảo hiểm, cấm dùng ô khi lái xe) giúp tránh sai sót ngớ ngẩn. |
-| `assess_evidence()` | `src/verifier.py` | Tổng hợp kết quả quy tắc, xác suất NLI đã chia `temperature`, xung đột căn cứ, ngoại lệ, cảnh báo cắt token và ngày hiệu lực để đưa ra kết luận cuối cùng an toàn. |
-| `build_source_document_info()` | `src/verifier.py` | Tạo object `source_document` chứa tên file gốc, số hiệu, lĩnh vực, năm, trích dẫn, đoạn trích đối chiếu, toàn văn Điều luật và tự tạo `external_url` khi có `EXTERNAL_DOC_BASE_URL`. |
-| `verify_single_claim()` | `src/verifier.py` | Điểm vào chính để kiểm chứng 1 nhận định (tự áp dụng logic **AND** nếu nhận định là câu ghép). |
-| `SystemManager` | `src/api.py` | Quản lý trạng thái nạp mô hình/OCR cho FastAPI, đảm bảo `/api/health` và `/api/metrics` luôn hoạt động ngay cả khi chưa có file checkpoint trên máy. |
+| Tên Class / Hàm                                                     | Nằm tại                 | Chức năng dễ hiểu                                                                                                                                                                                              |
+| :------------------------------------------------------------------ | :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parse_articles()` / `parse_clauses()`                              | `src/legal_docx.py`     | Đọc file luật `.docx` rồi tách theo cấu trúc _Chương → Điều → Khoản → Điểm_, luôn giữ phần lời dẫn của Khoản để Điểm ngắn không bị mất ngữ cảnh.                                                               |
+| `normalize_vietnamese_currency()`                                   | `src/model.py`          | Đưa mọi cách viết tiền tệ như `"30 triệu"`, `"30tr"`, `"30.000.000 đồng"`, `"500k"` về cùng một chuẩn `"30.000.000 VND"` (bỏ qua chữ `K` viết hoa như `4K`, `10K` để không nhầm đơn vị độ phân giải/nhiệt độ). |
+| `LegalMultimodalVerifier`                                           | `src/model.py`          | Mạng nơ-ron PyTorch kết hợp **E5**, **PhoBERT**, **ResNet18**, 6 chỉ báo thị giác, Cross-Modal Attention và Sigmoid Fusion Gate để dự đoán 3 lớp NLI.                                                          |
+| `HybridLegalRetriever`                                              | `src/model.py`          | Dựng và tìm kiếm trên cả chỉ mục **FAISS** (ngữ nghĩa) lẫn **BM25Okapi** (từ khóa), gộp điểm bằng RRF và cộng điểm ưu tiên khi câu hỏi nêu đích danh Điều/Khoản/số hiệu văn bản.                               |
+| `LegalReranker`                                                     | `src/model.py`          | Bộ xếp hạng lại tầng 2 bằng Cross-Encoder (`BAAI/bge-reranker-v2-m3`) để chọn đúng Khoản/Điểm chính xác nhất từ Top-15 ứng viên (tự bỏ qua an toàn nếu không tải được).                                        |
+| `VietnameseOCREngine`                                               | `src/vietnamese_ocr.py` | Đọc chữ tiếng Việt từ ảnh/infographic: ưu tiên `VietOCR`, dự phòng 3 nhánh tăng tương phản của `EasyOCR` (`clean_rgb`, `clahe_lab`, `inverted_banner`) và sửa các lỗi mất dấu thường gặp.                      |
+| `load_system()`                                                     | `src/verifier.py`       | Nạp checkpoint mô hình, giá trị `temperature` đã hiệu chỉnh, tokenizer (ưu tiên tokenizer E5 đã fine-tune), chỉ mục truy xuất và reranker vào một gói `sys_bundle`.                                            |
+| `split_compound_claim()`                                            | `src/verifier.py`       | Tách câu ghép (nối bởi _"và"_, _"nhưng"_, _"còn"_, _"đồng thời"_) thành các mệnh đề độc lập, giữ nguyên chủ thể ở đầu câu và phần kết luận ở cuối câu.                                                         |
+| `direct_relation()` / `signal_relation()` / `obligation_relation()` | `src/verifier.py`       | Các hàm kiểm tra quy tắc tường minh (so sánh cực tính trực tiếp, định nghĩa đèn đỏ/đèn xanh, nghĩa vụ đội mũ bảo hiểm, cấm dùng ô khi lái xe) giúp tránh sai sót ngớ ngẩn.                                     |
+| `assess_evidence()`                                                 | `src/verifier.py`       | Tổng hợp kết quả quy tắc, xác suất NLI đã chia `temperature`, xung đột căn cứ, ngoại lệ, cảnh báo cắt token và ngày hiệu lực để đưa ra kết luận cuối cùng an toàn.                                             |
+| `build_source_document_info()`                                      | `src/verifier.py`       | Tạo object `source_document` chứa tên file gốc, số hiệu, lĩnh vực, năm, trích dẫn, đoạn trích đối chiếu, toàn văn Điều luật và tự tạo `external_url` khi có `EXTERNAL_DOC_BASE_URL`.                           |
+| `verify_single_claim()`                                             | `src/verifier.py`       | Điểm vào chính để kiểm chứng 1 nhận định (tự áp dụng logic **AND** nếu nhận định là câu ghép).                                                                                                                 |
+| `SystemManager`                                                     | `src/api.py`            | Quản lý trạng thái nạp mô hình/OCR cho FastAPI, đảm bảo `/api/health` và `/api/metrics` luôn hoạt động ngay cả khi chưa có file checkpoint trên máy.                                                           |
 
 ### Các Biến cấu hình chính
 
-| Biến / Hằng số | Giá trị mặc định | Tác dụng |
-| :--- | :---: | :--- |
-| `ALPHA_DENSE` | `0.25` | Tỉ trọng tìm kiếm ngữ nghĩa E5 FAISS (`25%`) so với khớp từ khóa BM25 (`75%`). |
-| `RRF_K` | `20` | Hằng số làm mượt trong công thức RRF `1 / (RRF_K + rank)`. Số càng nhỏ càng ưu tiên mạnh Top 1–3. |
-| `EVIDENCE_TOP_K` | `5` | Số lượng điều khoản căn cứ/tham khảo trả về mặc định cho người dùng. |
-| `RERANK_TOP_K` | `15` | Số ứng viên lấy từ tầng 1 để đưa vào tầng Cross-Encoder Reranker chấm lại. |
-| `NLI_MIN_CONFIDENCE` | `0.55` | Ngưỡng độ tin cậy tối thiểu để chấp nhận dự đoán NLI khi không có quy tắc khớp trực tiếp; dưới ngưỡng này hệ thống trả về `Chưa đủ căn cứ`. |
-| `NLI_RERANK_WEIGHT` | `0.05` | Trọng số nhỏ giúp điểm NLI phân thắng thua giữa các ứng viên có điểm truy xuất gần bằng nhau. |
-| `EXTERNAL_DOC_BASE_URL` | *(để trống)* | Biến môi trường backend trỏ tới kho lưu trữ file `.docx` gốc (vd: Vercel Portfolio DB / Blob Storage). |
-| `VITE_EXTERNAL_DOC_BASE_URL` | *(để trống)* | Biến môi trường frontend dùng để tạo link mở file trực tiếp trong `SourceDocModal.vue`. |
+| Biến / Hằng số               | Giá trị mặc định | Tác dụng                                                                                                                                    |
+| :--------------------------- | :--------------: | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ALPHA_DENSE`                |      `0.25`      | Tỉ trọng tìm kiếm ngữ nghĩa E5 FAISS (`25%`) so với khớp từ khóa BM25 (`75%`).                                                              |
+| `RRF_K`                      |       `20`       | Hằng số làm mượt trong công thức RRF `1 / (RRF_K + rank)`. Số càng nhỏ càng ưu tiên mạnh Top 1–3.                                           |
+| `EVIDENCE_TOP_K`             |       `5`        | Số lượng điều khoản căn cứ/tham khảo trả về mặc định cho người dùng.                                                                        |
+| `RERANK_TOP_K`               |       `15`       | Số ứng viên lấy từ tầng 1 để đưa vào tầng Cross-Encoder Reranker chấm lại.                                                                  |
+| `NLI_MIN_CONFIDENCE`         |      `0.55`      | Ngưỡng độ tin cậy tối thiểu để chấp nhận dự đoán NLI khi không có quy tắc khớp trực tiếp; dưới ngưỡng này hệ thống trả về `Chưa đủ căn cứ`. |
+| `NLI_RERANK_WEIGHT`          |      `0.05`      | Trọng số nhỏ giúp điểm NLI phân thắng thua giữa các ứng viên có điểm truy xuất gần bằng nhau.                                               |
+| `EXTERNAL_DOC_BASE_URL`      |   _(để trống)_   | Biến môi trường backend trỏ tới kho lưu trữ file `.docx` gốc (vd: Vercel Portfolio DB / Blob Storage).                                      |
+| `VITE_EXTERNAL_DOC_BASE_URL` |   _(để trống)_   | Biến môi trường frontend dùng để tạo link mở file trực tiếp trong `SourceDocModal.vue`.                                                     |
 
 ---
 
@@ -228,22 +225,22 @@ vietlaw-verifier/
 
 Khi chạy backend (`python src/cli.py serve --reload`), tài liệu Swagger tương tác mở sẵn tại `http://127.0.0.1:8000/docs`.
 
-| Phương thức | Endpoint | Chức năng |
-| :--- | :--- | :--- |
-| `GET` | `/api/health` | Kiểm tra trạng thái dịch vụ, mô hình/chỉ mục đã nạp chưa, thiết bị (`cpu`/`cuda`), `temperature`, `best_val_f1`. |
-| `GET` | `/api/metrics` | Trả về dữ liệu `preprocess_summary.json`, `train_history.json` và `legal_evaluation.json` cho Dashboard. |
-| `POST` | `/api/verify/text` | Kiểm chứng nhận định văn bản (câu đơn, câu ghép, đoạn văn, bài báo). Trả về HTTP `503` nếu server chưa nạp checkpoint. |
-| `POST` | `/api/ocr/extract` | Nhận ảnh upload (`multipart/form-data`), trả về văn bản OCR, độ tin cậy và điểm phát hiện dấu `X` đỏ. |
-| `POST` | `/api/verify/image` | Chạy OCR (hoặc dùng `override_claim` người dùng đã sửa) + phân tích dấu `X` + đối chiếu kho luật. |
+| Phương thức | Endpoint            | Chức năng                                                                                                              |
+| :---------- | :------------------ | :--------------------------------------------------------------------------------------------------------------------- |
+| `GET`       | `/api/health`       | Kiểm tra trạng thái dịch vụ, mô hình/chỉ mục đã nạp chưa, thiết bị (`cpu`/`cuda`), `temperature`, `best_val_f1`.       |
+| `GET`       | `/api/metrics`      | Trả về dữ liệu `preprocess_summary.json`, `train_history.json` và `legal_evaluation.json` cho Dashboard.               |
+| `POST`      | `/api/verify/text`  | Kiểm chứng nhận định văn bản (câu đơn, câu ghép, đoạn văn, bài báo). Trả về HTTP `503` nếu server chưa nạp checkpoint. |
+| `POST`      | `/api/ocr/extract`  | Nhận ảnh upload (`multipart/form-data`), trả về văn bản OCR, độ tin cậy và điểm phát hiện dấu `X` đỏ.                  |
+| `POST`      | `/api/verify/image` | Chạy OCR (hoặc dùng `override_claim` người dùng đã sửa) + phân tích dấu `X` + đối chiếu kho luật.                      |
 
 ### Ví dụ request `POST /api/verify/text`
 
 ```json
 {
-  "text": "Người điều khiển xe mô tô hai bánh đội mũ bảo hiểm và vượt đèn đỏ khi tham gia giao thông đường bộ thì vẫn hợp pháp.",
-  "top_k": 5,
-  "alpha_dense": 0.25,
-  "as_of": "2026-12-24"
+    "text": "Người điều khiển xe mô tô hai bánh đội mũ bảo hiểm và vượt đèn đỏ khi tham gia giao thông đường bộ thì vẫn hợp pháp.",
+    "top_k": 5,
+    "alpha_dense": 0.25,
+    "as_of": "2026-12-24"
 }
 ```
 
@@ -280,18 +277,22 @@ Khi chạy backend (`python src/cli.py serve --reload`), tài liệu Swagger tư
 
 ---
 
-## 7. Giao diện SPA Vue 3 + Tailwind CSS & Cửa sổ nổi tài liệu gốc
+## 7. Giao diện Web (Vue 3 + Tailwind CSS)
 
-Giao diện trong `frontend/` tuân thủ phong cách **sáng tối giản (Light Minimalist Legal SaaS)** lấy cảm hứng từ `ui-ux-pro-max-skill`:
-- **Màu sắc & Tương phản:** Nền `#F8FAFC`, thẻ trắng `#FFFFFF`, viền `#E2E8F0`, chữ `#0F172A` / `#475569` đạt chuẩn **WCAG AA (≥ 4.5:1)**, màu nhấn xanh navy `#1E3A8A`.
-- **Font & Biểu tượng:** Font `Be Vietnam Pro` + `Inter` tối ưu dấu tiếng Việt; chỉ dùng bộ icon vector **Lucide** (`lucide-vue-next`), không dùng emoji làm icon giao diện.
-- **Responsive đa thiết bị:** Tương thích tốt ở các mốc `375px` (điện thoại + menu thả xuống), `768px` (tablet), `1024px` (laptop) và `1440px` (màn hình rộng).
-- **Song ngữ tức thì:** Mặc định Tiếng Việt, có nút chuyển nhanh **EN / VI** ngay trên thanh điều hướng.
-- **3 khu vực chính:**
-  1. **Kiểm chứng Văn bản:** Nhập câu đơn/câu ghép/đoạn văn, chọn ví dụ nhanh, chỉnh ngày hiệu lực / `Top-K` / trọng số Dense–BM25, xem phân tách mệnh đề AND, và nút **Xem kết quả mẫu (Preview UI)** khi server chưa nạp model.
-  2. **Kiểm chứng Ảnh (OCR):** Kéo thả ảnh, xem độ tin cậy OCR & điểm dấu `X` đỏ, chỉnh sửa lại chữ OCR trước khi bấm đối chiếu luật.
-  3. **Chỉ số & Biểu đồ:** Hiển thị KPI cards và biểu đồ SVG trực tiếp từ `/api/metrics`.
-- **Cửa sổ nổi xem tài liệu gốc (`SourceDocModal.vue`):** Bấm vào bất kỳ thẻ căn cứ nào (căn cứ chính, mệnh đề con hoặc căn cứ thay thế) sẽ mở modal nhỏ hiển thị tên tệp gốc, số hiệu, lĩnh vực, năm ban hành, đoạn trích đối chiếu, toàn văn Điều luật, nút sao chép đường dẫn. Khi bạn upload 21 file `.docx` lên **Vercel Portfolio DB** và khai báo `EXTERNAL_DOC_BASE_URL` hoặc `VITE_EXTERNAL_DOC_BASE_URL`, nút **Mở tệp trên kho lưu trữ** sẽ tự động bật.
+VietLaw Verifier đi kèm ứng dụng web **SPA sáng tối giản**, tối ưu cho trải nghiệm tra cứu pháp lý dài hơi: bố cục thoáng, chữ `Be Vietnam Pro` hiển thị rõ dấu tiếng Việt, tương phản cao chuẩn **WCAG AA**, chuyển đổi ngôn ngữ **Việt / Anh** tức thì và co giãn mượt từ điện thoại (`375px`) tới màn hình rộng (`1440px`).
+
+| Kiểm chứng Văn bản & Phân tách mệnh đề AND | Cửa sổ nổi xem Tài liệu gốc |
+| :---: | :---: |
+| ![Giao diện Kiểm chứng Văn bản](docs/screenshots/ui-text-verifier.png) | ![Cửa sổ nổi xem thông tin tài liệu gốc](docs/screenshots/ui-source-modal.png) |
+| **Kiểm chứng Ảnh & Infographic (OCR)** | **Bảng Chỉ số & Biểu đồ Mô hình** |
+| ![Giao diện Kiểm chứng Ảnh OCR](docs/screenshots/ui-image-ocr.png) | ![Giao diện Chỉ số và Biểu đồ](docs/screenshots/ui-metrics-dashboard.png) |
+
+### Điểm nổi bật trên giao diện
+
+- **Kiểm chứng Văn bản:** Hỗ trợ nhập câu đơn, câu ghép, đoạn văn hoặc bài báo kèm các ví dụ thử nhanh và bộ thanh trượt điều chỉnh `Top-K`, trọng số Dense E5 / BM25, ngày xét hiệu lực. Với câu ghép, từng mệnh đề con được tách rõ ràng theo logic **AND** đi kèm biểu đồ xác suất NLI (`Bác bỏ` / `Xác nhận` / `Trung lập`).
+- **Kiểm chứng Ảnh (OCR):** Kéo thả ảnh chụp văn bản hoặc infographic, xem tức thì độ tin cậy OCR, điểm nhận diện dấu `X` đỏ/biển cấm và chỉnh sửa lại nội dung tiếng Việt trước khi đối chiếu luật.
+- **Chỉ số & Biểu đồ:** Trực quan hóa các chỉ số cốt lõi (`Val Macro-F1`, `Temperature`, quy mô kho luật), đường cong huấn luyện, so sánh truy xuất BM25 / Dense E5 / Hybrid RRF và phân bố tập dữ liệu ngay trên trình duyệt.
+- **Cửa sổ nổi tài liệu gốc (`SourceDocModal`):** Nhấn vào bất kỳ thẻ căn cứ nào để xem nhanh tên tệp, số hiệu, lĩnh vực, năm ban hành, đoạn trích đối chiếu, toàn văn Điều luật và nút sao chép đường dẫn. Nút **Mở tệp trên kho lưu trữ** sẽ tự động kích hoạt khi cấu hình `EXTERNAL_DOC_BASE_URL` hoặc `VITE_EXTERNAL_DOC_BASE_URL`.
 
 ---
 
@@ -353,15 +354,15 @@ docker compose up --build
 
 ## 9. Bảng Biến môi trường
 
-| Biến | Phía | Mô tả |
-| :--- | :---: | :--- |
-| `EXTERNAL_DOC_BASE_URL` | Backend | URL gốc nơi lưu file `.docx` bên ngoài (vd: Vercel Portfolio DB). Backend ghép thành `<base>/<file_name>`. |
-| `VIETLAW_DATA_DIR` | Backend | Ghi đè thư mục dữ liệu mặc định (`./data`). |
-| `VIETLAW_MODELS_DIR` | Backend | Ghi đè thư mục lưu checkpoint mặc định (`./models`). |
-| `CORS_ORIGINS` | Backend | Danh sách domain trình duyệt được phép gọi API (phân tách bằng dấu phẩy). |
-| `VIETLAW_SKIP_MODEL_LOAD` | Backend | Đặt bằng `1` khi chạy CI/test để khởi động FastAPI nhanh mà không nạp trọng số PyTorch. |
-| `VITE_EXTERNAL_DOC_BASE_URL` | Frontend | URL gốc dự phòng dùng khi build Vue 3 để bật nút mở file gốc trong `SourceDocModal.vue`. |
-| `VITE_API_BASE_URL` | Frontend | Ghi đè địa chỉ API backend (để trống nếu dùng proxy Vite hoặc Nginx `/api/`). |
+| Biến                         |   Phía   | Mô tả                                                                                                      |
+| :--------------------------- | :------: | :--------------------------------------------------------------------------------------------------------- |
+| `EXTERNAL_DOC_BASE_URL`      | Backend  | URL gốc nơi lưu file `.docx` bên ngoài (vd: Vercel Portfolio DB). Backend ghép thành `<base>/<file_name>`. |
+| `VIETLAW_DATA_DIR`           | Backend  | Ghi đè thư mục dữ liệu mặc định (`./data`).                                                                |
+| `VIETLAW_MODELS_DIR`         | Backend  | Ghi đè thư mục lưu checkpoint mặc định (`./models`).                                                       |
+| `CORS_ORIGINS`               | Backend  | Danh sách domain trình duyệt được phép gọi API (phân tách bằng dấu phẩy).                                  |
+| `VIETLAW_SKIP_MODEL_LOAD`    | Backend  | Đặt bằng `1` khi chạy CI/test để khởi động FastAPI nhanh mà không nạp trọng số PyTorch.                    |
+| `VITE_EXTERNAL_DOC_BASE_URL` | Frontend | URL gốc dự phòng dùng khi build Vue 3 để bật nút mở file gốc trong `SourceDocModal.vue`.                   |
+| `VITE_API_BASE_URL`          | Frontend | Ghi đè địa chỉ API backend (để trống nếu dùng proxy Vite hoặc Nginx `/api/`).                              |
 
 ---
 
