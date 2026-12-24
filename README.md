@@ -9,7 +9,7 @@
 [![Vue 3](https://img.shields.io/badge/Vue%203-Tailwind%20CSS-0f172a.svg)](https://vuejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
 
-**VietLaw Verifier** giúp người dùng kiểm tra xem một nhận định về pháp luật Việt Nam — dạng câu đơn, câu ghép, đoạn văn, bài báo hay ảnh chụp / infographic — là **đúng**, **sai** hay **chưa đủ căn cứ** theo văn bản luật. Thay vì chỉ trả lời "Đúng/Sai" khô khan, hệ thống truy xuất chính xác đến từng **Điều / Khoản / Điểm**, kết hợp **kiểm tra quy tắc an toàn** với **mô hình học sâu đã hiệu chỉnh xác suất**, và cho phép bấm vào từng thẻ trích dẫn để mở **cửa sổ nổi (modal)** xem thông tin tài liệu gốc.
+**VietLaw Verifier** giúp người dùng kiểm tra xem một nhận định về pháp luật Việt Nam - dạng câu đơn, câu ghép, đoạn văn, bài báo hay ảnh chụp / infographic - là **đúng**, **sai** hay **chưa đủ căn cứ** theo văn bản luật. Thay vì chỉ trả lời "Đúng/Sai" khô khan, hệ thống truy xuất chính xác đến từng **Điều / Khoản / Điểm**, kết hợp **kiểm tra quy tắc an toàn** với **mô hình học sâu đã hiệu chỉnh xác suất**, và cho phép bấm vào từng thẻ trích dẫn để mở **cửa sổ nổi (modal)** xem thông tin tài liệu gốc.
 
 > **Thiết kế repository gọn nhẹ:** Các file luật gốc `.docx`, trọng số mô hình (`.pth`, `.safetensors`) và chỉ mục tìm kiếm nhị phân (`.index`, `.pkl`) **không** được đẩy lên GitHub. Tài liệu gốc sẽ được lưu riêng bên ngoài (ví dụ trên DB/kho tệp của web Vercel Portfolio) và liên kết tự động qua biến môi trường để cửa sổ nổi trên giao diện có thể mở thẳng file.
 
@@ -54,7 +54,7 @@ flowchart TD
     B -- "Có" --> C["VietnameseOCREngine (VietOCR / 3-Pass EasyOCR) + Dò dấu X đỏ"]
     B -- "Không" --> D["Tách câu ghép theo logic AND (split_compound_claim)"]
     C --> D
-    D --> E["Tầng 1: HybridLegalRetriever — BM25 (75%) + FAISS Dense E5 (25%) + RRF"]
+    D --> E["Tầng 1: HybridLegalRetriever - BM25 (75%) + FAISS Dense E5 (25%) + RRF"]
     E --> F["Tầng 2: LegalReranker (BAAI/bge-reranker-v2-m3, tùy chọn Top-15)"]
     F --> G["Tầng 3: LegalMultimodalVerifier (E5 + PhoBERT + ResNet18) + Temperature Scaling (logits / T)"]
     G --> H["Lớp quy tắc an toàn (direct / signal / obligation / ngày hiệu lực)"]
@@ -68,7 +68,7 @@ flowchart TD
 
 | Thuật ngữ | Giải thích thân thiện |
 | :--- | :--- |
-| **NLI (Natural Language Inference — Suy luận ngôn ngữ tự nhiên)** | Bài toán so sánh hai đoạn văn — **nhận định** (câu người dùng nhập) và **tiền đề** (điều khoản luật) — để xem luật *ủng hộ*, *bác bỏ*, hay *trung lập* với nhận định đó. |
+| **NLI (Natural Language Inference - Suy luận ngôn ngữ tự nhiên)** | Bài toán so sánh hai đoạn văn - **nhận định** (câu người dùng nhập) và **tiền đề** (điều khoản luật) - để xem luật *ủng hộ*, *bác bỏ*, hay *trung lập* với nhận định đó. |
 | **BM25 (Tìm kiếm từ khóa)** | Thuật toán tìm kiếm truyền thống rất mạnh khi cần khớp chính xác từ khóa, số hiệu văn bản (vd: `36/2024/QH15`) và số tiền (vd: `30.000.000 VND`). |
 | **FAISS Dense Search (Tìm kiếm ngữ nghĩa)** | Thư viện tìm kiếm vector (`faiss`) so sánh *ý nghĩa* của câu thay vì chỉ khớp mặt chữ, sử dụng vector biểu diễn từ mô hình **E5**. |
 | **RRF (Reciprocal Rank Fusion)** | Công thức gộp hai danh sách xếp hạng (BM25 + FAISS) công bằng bằng cách cộng `1 / (rrf_k + thứ hạng)`, giúp điều khoản đứng cao ở một hoặc cả hai bên đều được ưu tiên. |
@@ -367,4 +367,4 @@ docker compose up --build
 
 ## 10. Giấy phép
 
-Phát hành theo [Giấy phép MIT](LICENSE) — © 2026 **anh1650000**.
+Phát hành theo [Giấy phép MIT](LICENSE) - © 2026 **anh1650000**.
