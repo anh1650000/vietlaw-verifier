@@ -1,0 +1,24 @@
+{
+  "corpus": {
+    "doc_dir": "data/Luat",
+    "num_files": 21,
+    "num_docs": 21,
+    "num_articles": 3217,
+    "num_raw_chunks": 20149,
+    "num_indexed_chunks": 19667,
+    "chunks_by_domain": {
+      "Pháp luật chung": 20149
+    },
+    "warnings": []
+  },
+  "retrieval_splits": {
+    "train": 6247,
+    "val": 882,
+    "test": 871
+  },
+  "nli_splits": {
+    "train": 17724,
+    "val": 2437,
+    "test": 2747
+  }
+}
