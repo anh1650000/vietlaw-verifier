@@ -43,11 +43,7 @@ data/processed/*.csv
 data/processed/*.jsonl
 data/processed/*.json
 
-# Reports, Slides, Scripts & Binary Figures (dynamic charts live in Vue 3 SPA)
-reports/figures/*.png
-reports/figures/*.jpg
-reports/figures/*.jpeg
-reports/figures/*.webp
+# Reports, Slides & Script Documents (visual charts in reports/figures/ are kept)
 reports/*.pptx
 reports/*.docx
 reports/*.tex
