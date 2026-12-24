@@ -1,0 +1,1503 @@
+[
+  {
+    "id": "rc_001",
+    "domain": "Giao thông",
+    "claim_type": "direct",
+    "claim": "Người lái xe mô tô hai bánh phải đội mũ bảo hiểm theo đúng quy chuẩn kỹ thuật quốc gia và cài quai đúng quy cách.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Đúng nghĩa vụ bắt buộc của người lái xe mô tô hai bánh khi tham gia giao thông."
+  },
+  {
+    "id": "rc_002",
+    "domain": "Giao thông",
+    "claim_type": "direct",
+    "claim": "Người được chở trên xe mô tô hai bánh phải đội mũ bảo hiểm và cài quai đúng quy cách khi tham gia giao thông.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Khoản 2 Điều 33 áp dụng cho cả người được chở trên xe mô tô."
+  },
+  {
+    "id": "rc_003",
+    "domain": "Giao thông",
+    "claim_type": "definition",
+    "claim": "Khi tham gia giao thông đường bộ, tín hiệu đèn màu đỏ là cấm đi.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Khớp trực tiếp Điểm c Khoản 4 Điều 11 Luật 36/2024/QH15."
+  },
+  {
+    "id": "rc_004",
+    "domain": "Giao thông",
+    "claim_type": "definition",
+    "claim": "Tín hiệu đèn giao thông màu xanh là được đi.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Khớp quy định về ý nghĩa đèn xanh."
+  },
+  {
+    "id": "rc_005",
+    "domain": "Giao thông",
+    "claim_type": "conditional",
+    "claim": "Khi gặp tín hiệu đèn màu vàng mà phương tiện đã đi qua vạch dừng thì được đi tiếp.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Khoản 4 Điều 11 cho phép đi tiếp nếu đã qua vạch dừng khi đèn chuyển vàng."
+  },
+  {
+    "id": "rc_006",
+    "domain": "Giao thông",
+    "claim_type": "priority",
+    "claim": "Hiệu lệnh của người điều khiển giao thông được ưu tiên cao hơn tín hiệu đèn giao thông.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Theo thứ tự ưu tiên báo hiệu đường bộ tại Khoản 2 Điều 11."
+  },
+  {
+    "id": "rc_007",
+    "domain": "Giao thông",
+    "claim_type": "prohibition",
+    "claim": "Người điều khiển xe mô tô hai bánh không được buông cả hai tay khi đang lái xe.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Buông cả hai tay nằm trong danh sách hành vi bị cấm tại Khoản 3 Điều 33."
+  },
+  {
+    "id": "rc_008",
+    "domain": "Giao thông",
+    "claim_type": "prohibition",
+    "claim": "Người điều khiển xe mô tô hai bánh không được sử dụng ô khi đang lái xe.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Sử dụng ô là hành vi bị cấm đối với người lái xe mô tô."
+  },
+  {
+    "id": "rc_009",
+    "domain": "Giao thông",
+    "claim_type": "prohibition",
+    "claim": "Người điều khiển phương tiện giao thông đường bộ bị nghiêm cấm có nồng độ cồn trong máu hoặc hơi thở.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "9",
+    "rationale": "Khớp Khoản 2 Điều 9 Luật 36/2024/QH15."
+  },
+  {
+    "id": "rc_010",
+    "domain": "Giao thông",
+    "claim_type": "prohibition",
+    "claim": "Pháp luật nghiêm cấm hành vi điều khiển phương tiện giao thông đường bộ sau khi sử dụng chất ma túy.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "9",
+    "rationale": "Khớp hành vi bị nghiêm cấm về chất ma túy khi lái xe."
+  },
+  {
+    "id": "rc_011",
+    "domain": "Giao thông",
+    "claim_type": "direct",
+    "claim": "Người lái xe ô tô và người được chở trên xe ô tô phải thắt dây đai an toàn tại những chỗ có trang bị dây đai an toàn.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "10",
+    "rationale": "Đúng quy định tại Khoản 3 Điều 10."
+  },
+  {
+    "id": "rc_012",
+    "domain": "Giao thông",
+    "claim_type": "age_threshold",
+    "claim": "Người từ đủ 16 tuổi đến dưới 18 tuổi được phép điều khiển xe gắn máy.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "59",
+    "rationale": "Đúng độ tuổi điều khiển xe gắn máy tại Điều 59."
+  },
+  {
+    "id": "rc_013",
+    "domain": "Giao thông",
+    "claim_type": "age_threshold",
+    "claim": "Người đủ 18 tuổi trở lên được cấp giấy phép lái xe mô tô hai bánh nếu đáp ứng đủ điều kiện theo luật.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "59",
+    "rationale": "Độ tuổi tối thiểu là đủ 18 tuổi."
+  },
+  {
+    "id": "rc_014",
+    "domain": "Giao thông",
+    "claim_type": "prohibition",
+    "claim": "Người lái xe mô tô không được kéo hoặc đẩy xe khác khi đang tham gia giao thông đường bộ.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Thuộc nhóm hành vi bị cấm tại Khoản 3 Điều 33."
+  },
+  {
+    "id": "rc_015",
+    "domain": "Giao thông",
+    "claim_type": "direct",
+    "claim": "Người điều khiển xe mô tô đi ngược chiều hoặc không chấp hành tín hiệu đèn giao thông sẽ bị xử phạt vi phạm hành chính.",
+    "label_id": 1,
+    "doc_number": "168/2024/NĐ-CP",
+    "article": "7",
+    "rationale": "Nghị định 168/2024/NĐ-CP quy định xử phạt đối với xe mô tô vi phạm quy tắc giao thông."
+  },
+  {
+    "id": "rc_016",
+    "domain": "Giao thông",
+    "claim_type": "direct",
+    "claim": "Xe ưu tiên đang đi làm nhiệm vụ có quyền đi trước xe khác qua đường giao nhau theo quy định pháp luật.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "27",
+    "rationale": "Phù hợp chế độ quyền ưu tiên của xe đi làm nhiệm vụ."
+  },
+  {
+    "id": "rc_017",
+    "domain": "Giao thông",
+    "claim_type": "direct",
+    "claim": "Người tham gia giao thông đường bộ phải chấp hành báo hiệu đường bộ.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Nghĩa vụ cơ bản tại Khoản 1 Điều 11."
+  },
+  {
+    "id": "rc_018",
+    "domain": "Giao thông",
+    "claim_type": "compound_and",
+    "claim": "Người lái xe mô tô phải đội mũ bảo hiểm cài quai đúng quy cách và không được buông cả hai tay khi đang chạy xe.",
+    "label_id": 1,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Cả hai mệnh đề đều đúng quy định."
+  },
+  {
+    "id": "rc_019",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Thời giờ làm việc bình thường theo Bộ luật Lao động không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "105",
+    "rationale": "Đúng quy định tại Khoản 1 Điều 105 Bộ luật Lao động 2019."
+  },
+  {
+    "id": "rc_020",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Giờ làm việc ban đêm được tính từ 22 giờ đến 06 giờ sáng ngày hôm sau.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "106",
+    "rationale": "Khớp định nghĩa tại Điều 106 Bộ luật Lao động."
+  },
+  {
+    "id": "rc_021",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Người lao động làm việc đủ 12 tháng trong điều kiện bình thường được nghỉ hằng năm hưởng nguyên lương ít nhất 12 ngày làm việc.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "113",
+    "rationale": "Khớp Điểm a Khoản 1 Điều 113."
+  },
+  {
+    "id": "rc_022",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Người sử dụng lao động không được giữ bản chính giấy tờ tùy thân của người lao động khi giao kết hoặc thực hiện hợp đồng lao động.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "17",
+    "rationale": "Thuộc các hành vi bị cấm tại Khoản 1 Điều 17."
+  },
+  {
+    "id": "rc_023",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Người lao động làm thêm giờ vào ngày thường được trả lương ít nhất bằng 150% đơn giá tiền lương theo công việc đang làm.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "98",
+    "rationale": "Khớp Điểm a Khoản 1 Điều 98."
+  },
+  {
+    "id": "rc_024",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Lao động nữ được nghỉ trước và sau khi sinh con là 06 tháng theo quy định của Bộ luật Lao động.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "139",
+    "rationale": "Khớp Khoản 1 Điều 139."
+  },
+  {
+    "id": "rc_025",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước theo thời hạn luật định.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "35",
+    "rationale": "Phù hợp Điều 35 Bộ luật Lao động 2019."
+  },
+  {
+    "id": "rc_026",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Tiền lương ghi trong hợp đồng lao động của người lao động tại Việt Nam phải tính bằng Đồng Việt Nam.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "95",
+    "rationale": "Trừ trường hợp người lao động là người nước ngoài."
+  },
+  {
+    "id": "rc_027",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Thời gian thử việc đối với công việc cần trình độ chuyên môn từ cao đẳng trở lên không quá 60 ngày.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "25",
+    "rationale": "Khớp Khoản 2 Điều 25."
+  },
+  {
+    "id": "rc_028",
+    "domain": "Lao động",
+    "claim_type": "direct",
+    "claim": "Mọi hành vi cưỡng bức lao động đều bị nghiêm cấm theo Bộ luật Lao động.",
+    "label_id": 1,
+    "doc_number": "45/2019/QH14",
+    "article": "8",
+    "rationale": "Khớp Điều 8 các hành vi bị nghiêm cấm trong lĩnh vực lao động."
+  },
+  {
+    "id": "rc_029",
+    "domain": "Dân sự",
+    "claim_type": "direct",
+    "claim": "Người từ đủ 18 tuổi trở lên là người thành niên theo Bộ luật Dân sự.",
+    "label_id": 1,
+    "doc_number": "91/2015/QH13",
+    "article": "20",
+    "rationale": "Khớp Khoản 1 Điều 20 Bộ luật Dân sự 2015."
+  },
+  {
+    "id": "rc_030",
+    "domain": "Dân sự",
+    "claim_type": "direct",
+    "claim": "Cá nhân có quyền được bảo vệ danh dự, nhân phẩm và uy tín theo pháp luật dân sự.",
+    "label_id": 1,
+    "doc_number": "91/2015/QH13",
+    "article": "34",
+    "rationale": "Khớp Điều 34 Bộ luật Dân sự 2015."
+  },
+  {
+    "id": "rc_031",
+    "domain": "Dân sự",
+    "claim_type": "direct",
+    "claim": "Mọi cá nhân, pháp nhân đều bình đẳng, không được lấy bất kỳ lý do nào để phân biệt đối xử trong quan hệ dân sự.",
+    "label_id": 1,
+    "doc_number": "91/2015/QH13",
+    "article": "3",
+    "rationale": "Nguyên tắc cơ bản tại Khoản 1 Điều 3 Bộ luật Dân sự."
+  },
+  {
+    "id": "rc_032",
+    "domain": "Dân sự",
+    "claim_type": "direct",
+    "claim": "Giao dịch dân sự có mục đích và nội dung vi phạm điều cấm của luật thì vô hiệu.",
+    "label_id": 1,
+    "doc_number": "91/2015/QH13",
+    "article": "123",
+    "rationale": "Khớp Điều 123 Bộ luật Dân sự."
+  },
+  {
+    "id": "rc_033",
+    "domain": "Dân sự",
+    "claim_type": "direct",
+    "claim": "Người có tài sản có quyền để lại di chúc nhằm định đoạt tài sản của mình sau khi chết.",
+    "label_id": 1,
+    "doc_number": "91/2015/QH13",
+    "article": "624",
+    "rationale": "Định nghĩa và quyền lập di chúc tại Điều 624."
+  },
+  {
+    "id": "rc_034",
+    "domain": "Dân sự",
+    "claim_type": "direct",
+    "claim": "Quyền sở hữu bao gồm quyền chiếm hữu, quyền sử dụng và quyền định đoạt tài sản của chủ sở hữu.",
+    "label_id": 1,
+    "doc_number": "91/2015/QH13",
+    "article": "158",
+    "rationale": "Khớp Điều 158 Bộ luật Dân sự 2015."
+  },
+  {
+    "id": "rc_035",
+    "domain": "Dân sự",
+    "claim_type": "direct",
+    "claim": "Trong trường hợp các bên không có thỏa thuận khác về lãi suất vay tiền thì lãi suất phát sinh không được vượt quá 20% một năm nếu có thỏa thuận lãi.",
+    "label_id": 1,
+    "doc_number": "91/2015/QH13",
+    "article": "468",
+    "rationale": "Trần lãi suất vay theo thỏa thuận tại Khoản 1 Điều 468."
+  },
+  {
+    "id": "rc_036",
+    "domain": "Dân sự",
+    "claim_type": "direct",
+    "claim": "Năng lực pháp luật dân sự của cá nhân có từ khi người đó sinh ra và chấm dứt khi người đó chết.",
+    "label_id": 1,
+    "doc_number": "91/2015/QH13",
+    "article": "16",
+    "rationale": "Khớp Khoản 3 Điều 16 Bộ luật Dân sự."
+  },
+  {
+    "id": "rc_037",
+    "domain": "An ninh mạng",
+    "claim_type": "prohibition",
+    "claim": "Luật An ninh mạng nghiêm cấm hành vi sử dụng không gian mạng để chiếm đoạt tài sản hoặc lừa đảo.",
+    "label_id": 1,
+    "doc_number": "24/2018/QH14",
+    "article": "8",
+    "rationale": "Thuộc các hành vi bị nghiêm cấm về an ninh mạng."
+  },
+  {
+    "id": "rc_038",
+    "domain": "An ninh mạng",
+    "claim_type": "prohibition",
+    "claim": "Hành vi phát tán phần mềm độc hại gây hại cho hệ thống thông tin là bị nghiêm cấm theo Luật An ninh mạng.",
+    "label_id": 1,
+    "doc_number": "24/2018/QH14",
+    "article": "8",
+    "rationale": "Bị cấm tại Điều 8 và Điều 19."
+  },
+  {
+    "id": "rc_039",
+    "domain": "An ninh mạng",
+    "claim_type": "direct",
+    "claim": "Trẻ em có quyền được bảo vệ, tiếp cận thông tin và tham gia hoạt động xã hội trên không gian mạng an toàn.",
+    "label_id": 1,
+    "doc_number": "24/2018/QH14",
+    "article": "29",
+    "rationale": "Khớp Điều 29 về bảo vệ trẻ em trên không gian mạng."
+  },
+  {
+    "id": "rc_040",
+    "domain": "An ninh mạng",
+    "claim_type": "prohibition",
+    "claim": "Pháp luật nghiêm cấm hành vi thông tin sai sự thật gây hoang mang trong nhân dân trên không gian mạng.",
+    "label_id": 1,
+    "doc_number": "24/2018/QH14",
+    "article": "8",
+    "rationale": "Khớp Khoản 1 Điều 8 Luật 24/2018/QH14."
+  },
+  {
+    "id": "rc_041",
+    "domain": "Môi trường",
+    "claim_type": "prohibition",
+    "claim": "Luật Bảo vệ môi trường nghiêm cấm hành vi xả nước thải chưa được xử lý đạt quy chuẩn kỹ thuật ra môi trường.",
+    "label_id": 1,
+    "doc_number": "72/2020/QH14",
+    "article": "6",
+    "rationale": "Khớp Khoản 2 Điều 6 Luật Bảo vệ môi trường 2020."
+  },
+  {
+    "id": "rc_042",
+    "domain": "Môi trường",
+    "claim_type": "prohibition",
+    "claim": "Hành vi vận chuyển, chôn, lấp, đổ chất thải nguy hại trái quy định là bị nghiêm cấm.",
+    "label_id": 1,
+    "doc_number": "72/2020/QH14",
+    "article": "6",
+    "rationale": "Thuộc các hành vi bị nghiêm cấm trong bảo vệ môi trường."
+  },
+  {
+    "id": "rc_043",
+    "domain": "Môi trường",
+    "claim_type": "direct",
+    "claim": "Chất thải rắn sinh hoạt phát sinh từ hộ gia đình, cá nhân phải được phân loại theo quy định của Luật Bảo vệ môi trường.",
+    "label_id": 1,
+    "doc_number": "72/2020/QH14",
+    "article": "75",
+    "rationale": "Khớp nguyên tắc phân loại rác tại nguồn."
+  },
+  {
+    "id": "rc_044",
+    "domain": "Môi trường",
+    "claim_type": "direct",
+    "claim": "Tổ chức, cá nhân gây ô nhiễm môi trường phải khắc phục ô nhiễm và bồi thường thiệt hại theo quy định pháp luật.",
+    "label_id": 1,
+    "doc_number": "72/2020/QH14",
+    "article": "4",
+    "rationale": "Nguyên tắc người gây ô nhiễm phải trả tiền và khắc phục thiệt hại."
+  },
+  {
+    "id": "rc_045",
+    "domain": "Hành chính",
+    "claim_type": "direct",
+    "claim": "Người có hành vi gây mất trật tự công cộng có thể bị xử phạt vi phạm hành chính theo Nghị định 144/2021/NĐ-CP.",
+    "label_id": 1,
+    "doc_number": "144/2021/NĐ-CP",
+    "article": "7",
+    "rationale": "Điều 7 Nghị định 144/2021/NĐ-CP quy định mức phạt hành vi gây mất trật tự công cộng."
+  },
+  {
+    "id": "rc_046",
+    "domain": "Hành chính",
+    "claim_type": "direct",
+    "claim": "Người không thực hiện đúng quy định về đăng ký tạm trú hoặc thường trú có thể bị xử phạt vi phạm hành chính.",
+    "label_id": 1,
+    "doc_number": "144/2021/NĐ-CP",
+    "article": "9",
+    "rationale": "Khớp nhóm vi phạm quy định về đăng ký và quản lý cư trú."
+  },
+  {
+    "id": "rc_047",
+    "domain": "Khiếu nại",
+    "claim_type": "direct",
+    "claim": "Công dân có quyền khiếu nại quyết định hành chính khi có căn cứ cho rằng quyết định đó trái pháp luật và xâm phạm quyền lợi hợp pháp của mình.",
+    "label_id": 1,
+    "doc_number": "02/2011/QH13",
+    "article": "7",
+    "rationale": "Khớp quyền khiếu nại theo Luật Khiếu nại 2011."
+  },
+  {
+    "id": "rc_048",
+    "domain": "Khiếu nại",
+    "claim_type": "direct",
+    "claim": "Người khiếu nại có quyền rút đơn khiếu nại tại bất cứ thời điểm nào trong quá trình giải quyết khiếu nại.",
+    "label_id": 1,
+    "doc_number": "02/2011/QH13",
+    "article": "10",
+    "rationale": "Khớp quy định rút khiếu nại tại Điều 10."
+  },
+  {
+    "id": "rc_049",
+    "domain": "Tố tụng hình sự",
+    "claim_type": "direct",
+    "claim": "Người bị buộc tội được coi là không có tội cho đến khi được chứng minh theo trình tự luật định và có bản án kết tội có hiệu lực pháp luật.",
+    "label_id": 1,
+    "doc_number": "101/2015/QH13",
+    "article": "13",
+    "rationale": "Nguyên tắc suy đoán vô tội tại Điều 13 BLTTHS."
+  },
+  {
+    "id": "rc_050",
+    "domain": "Tố tụng hình sự",
+    "claim_type": "direct",
+    "claim": "Mọi người bị buộc tội đều có quyền tự bào chữa hoặc nhờ luật sư, người khác bào chữa.",
+    "label_id": 1,
+    "doc_number": "101/2015/QH13",
+    "article": "16",
+    "rationale": "Nguyên tắc bảo đảm quyền bào chữa tại Điều 16 BLTTHS."
+  },
+  {
+    "id": "rc_051",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người lái xe mô tô hai bánh không đội mũ bảo hiểm khi tham gia giao thông đường bộ thì vẫn hợp pháp.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Trái với nghĩa vụ đội mũ bảo hiểm tại Khoản 2 Điều 33."
+  },
+  {
+    "id": "rc_052",
+    "domain": "Giao thông",
+    "claim_type": "distance_excuse",
+    "claim": "Người lái xe mô tô hai bánh đi quãng đường ngắn dưới 1 km thì không bắt buộc phải đội mũ bảo hiểm.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Luật không miễn đội mũ bảo hiểm theo quãng đường ngắn."
+  },
+  {
+    "id": "rc_053",
+    "domain": "Giao thông",
+    "claim_type": "compound_and",
+    "claim": "Người điều khiển xe mô tô hai bánh đội mũ bảo hiểm và vượt đèn đỏ khi tham gia giao thông đường bộ thì vẫn hợp pháp.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Mệnh đề vượt đèn đỏ trái với Điểm c Khoản 4 Điều 11."
+  },
+  {
+    "id": "rc_054",
+    "domain": "Giao thông",
+    "claim_type": "subject_swap",
+    "claim": "Người được chở trên xe mô tô hai bánh được phép sử dụng ô khi trời mưa.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Khoản 4 Điều 33 cấm người được chở trên xe mô tô sử dụng ô."
+  },
+  {
+    "id": "rc_055",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người điều khiển xe mô tô hai bánh được phép sử dụng ô khi đang lưu thông trên đường bộ.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Vi phạm Khoản 3 Điều 33."
+  },
+  {
+    "id": "rc_056",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người tham gia giao thông được phép vượt đèn đỏ trong mọi trường hợp thông thường.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Tín hiệu đèn đỏ là cấm đi."
+  },
+  {
+    "id": "rc_057",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Khi gặp tín hiệu đèn màu vàng nhấp nháy thì người lái xe không cần quan sát và cứ chạy thẳng.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Đèn vàng nhấp nháy yêu cầu phải quan sát, giảm tốc độ hoặc dừng nhường đường."
+  },
+  {
+    "id": "rc_058",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Tín hiệu đèn giao thông luôn có thứ tự ưu tiên cao hơn hiệu lệnh của người điều khiển giao thông.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Ngược thứ tự ưu tiên tại Khoản 2 Điều 11."
+  },
+  {
+    "id": "rc_059",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người lái xe mô tô hai bánh được phép buông cả hai tay khi đi trên đoạn đường vắng.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Hành vi bị cấm vô điều kiện đối với người lái xe mô tô."
+  },
+  {
+    "id": "rc_060",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người tham gia giao thông đường bộ được phép điều khiển xe máy khi trong hơi thở có nồng độ cồn nhẹ.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "9",
+    "rationale": "Luật nghiêm cấm có nồng độ cồn khi lái xe."
+  },
+  {
+    "id": "rc_061",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người lái xe mô tô vượt đèn đỏ sẽ không bị xử phạt tiền theo Nghị định 168/2024/NĐ-CP.",
+    "label_id": 0,
+    "doc_number": "168/2024/NĐ-CP",
+    "article": "7",
+    "rationale": "Trái với chế tài xử phạt hành vi không chấp hành đèn tín hiệu."
+  },
+  {
+    "id": "rc_062",
+    "domain": "Giao thông",
+    "claim_type": "number_shift",
+    "claim": "Người đủ 14 tuổi được phép điều khiển xe mô tô hai bánh dung tích trên 50 cm3.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "59",
+    "rationale": "Phải từ đủ 18 tuổi trở lên mới được lái xe mô tô."
+  },
+  {
+    "id": "rc_063",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người ngồi hàng ghế sau trên xe ô tô có trang bị dây đai an toàn thì không bắt buộc phải thắt dây đai.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "10",
+    "rationale": "Bắt buộc thắt dây đai tại mọi vị trí có trang bị."
+  },
+  {
+    "id": "rc_064",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người điều khiển xe mô tô hai bánh được phép kéo, đẩy xe khác khi xe bạn bị hết xăng trên đường.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Hành vi kéo, đẩy xe khác bị cấm theo Khoản 3 Điều 33."
+  },
+  {
+    "id": "rc_065",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Khi đèn tín hiệu màu vàng bật sáng mà xe còn chưa đến vạch dừng thì người lái xe vẫn được phép tăng ga đi tiếp.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Chưa qua vạch dừng phải dừng lại trước vạch khi gặp đèn vàng."
+  },
+  {
+    "id": "rc_066",
+    "domain": "Giao thông",
+    "claim_type": "compound_and",
+    "claim": "Người lái xe ô tô thắt dây đai an toàn và sử dụng chất ma túy khi lái xe là hoàn toàn hợp pháp.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "9",
+    "rationale": "Sử dụng chất ma túy khi lái xe bị nghiêm cấm."
+  },
+  {
+    "id": "rc_067",
+    "domain": "Giao thông",
+    "claim_type": "polarity_flip",
+    "claim": "Người được chở trên xe mô tô không cần đội mũ bảo hiểm nếu người lái xe đã đội mũ đạt chuẩn.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Cả người lái lẫn người được chở đều phải đội mũ bảo hiểm."
+  },
+  {
+    "id": "rc_068",
+    "domain": "Giao thông",
+    "claim_type": "definition_flip",
+    "claim": "Khi tham gia giao thông đường bộ, tín hiệu đèn màu đỏ là được đi bình thường.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Đảo ngược hoàn toàn ý nghĩa tín hiệu đèn đỏ."
+  },
+  {
+    "id": "rc_069",
+    "domain": "Lao động",
+    "claim_type": "number_shift",
+    "claim": "Thời giờ làm việc bình thường theo Bộ luật Lao động là 12 giờ một ngày và 72 giờ một tuần.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "105",
+    "rationale": "Tối đa chỉ 08 giờ/ngày và 48 giờ/tuần."
+  },
+  {
+    "id": "rc_070",
+    "domain": "Lao động",
+    "claim_type": "number_shift",
+    "claim": "Giờ làm việc ban đêm được pháp luật lao động tính từ 18 giờ đến 04 giờ sáng hôm sau.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "106",
+    "rationale": "Quy định đúng là từ 22 giờ đến 06 giờ sáng hôm sau."
+  },
+  {
+    "id": "rc_071",
+    "domain": "Lao động",
+    "claim_type": "polarity_flip",
+    "claim": "Công ty được quyền giữ bản chính căn cước công dân của người lao động suốt thời gian làm việc để làm tin.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "17",
+    "rationale": "Khoản 1 Điều 17 nghiêm cấm giữ bản chính giấy tờ tùy thân."
+  },
+  {
+    "id": "rc_072",
+    "domain": "Lao động",
+    "claim_type": "number_shift",
+    "claim": "Người lao động làm thêm giờ vào ngày thường chỉ cần trả 100% đơn giá tiền lương như giờ hành chính.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "98",
+    "rationale": "Phải trả ít nhất bằng 150%."
+  },
+  {
+    "id": "rc_073",
+    "domain": "Lao động",
+    "claim_type": "number_shift",
+    "claim": "Thời gian thử việc đối với công việc cần trình độ đại học có thể kéo dài tối đa 180 ngày.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "25",
+    "rationale": "Tối đa chỉ 60 ngày đối với công việc từ cao đẳng trở lên."
+  },
+  {
+    "id": "rc_074",
+    "domain": "Lao động",
+    "claim_type": "number_shift",
+    "claim": "Lao động nữ sinh con chỉ được nghỉ thai sản tối đa 02 tháng theo Bộ luật Lao động.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "139",
+    "rationale": "Thời gian nghỉ thai sản là 06 tháng."
+  },
+  {
+    "id": "rc_075",
+    "domain": "Lao động",
+    "claim_type": "number_shift",
+    "claim": "Người lao động làm việc đủ 12 tháng bình thường chỉ được nghỉ phép năm có lương 03 ngày.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "113",
+    "rationale": "Mức tối thiểu là 12 ngày làm việc."
+  },
+  {
+    "id": "rc_076",
+    "domain": "Lao động",
+    "claim_type": "polarity_flip",
+    "claim": "Người lao động không có quyền đơn phương chấm dứt hợp đồng lao động dù đã báo trước đúng thời hạn.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "35",
+    "rationale": "Trái với quyền đơn phương chấm dứt hợp đồng tại Điều 35."
+  },
+  {
+    "id": "rc_077",
+    "domain": "Lao động",
+    "claim_type": "polarity_flip",
+    "claim": "Doanh nghiệp được phép cưỡng bức người lao động làm việc ngoài ý muốn để kịp tiến độ đơn hàng.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "8",
+    "rationale": "Cưỡng bức lao động bị nghiêm cấm."
+  },
+  {
+    "id": "rc_078",
+    "domain": "Dân sự",
+    "claim_type": "number_shift",
+    "claim": "Người từ đủ 15 tuổi trở lên đã được coi là người thành niên theo Bộ luật Dân sự.",
+    "label_id": 0,
+    "doc_number": "91/2015/QH13",
+    "article": "20",
+    "rationale": "Người thành niên là người từ đủ 18 tuổi trở lên."
+  },
+  {
+    "id": "rc_079",
+    "domain": "Dân sự",
+    "claim_type": "number_shift",
+    "claim": "Trong hợp đồng vay tiền dân sự, hai bên được tự do thỏa thuận lãi suất lên đến 60% mỗi năm mà vẫn hợp pháp.",
+    "label_id": 0,
+    "doc_number": "91/2015/QH13",
+    "article": "468",
+    "rationale": "Vượt quá mức trần 20% một năm tại Điều 468."
+  },
+  {
+    "id": "rc_080",
+    "domain": "Dân sự",
+    "claim_type": "polarity_flip",
+    "claim": "Giao dịch dân sự có nội dung vi phạm điều cấm của luật vẫn hoàn toàn có hiệu lực pháp lý.",
+    "label_id": 0,
+    "doc_number": "91/2015/QH13",
+    "article": "123",
+    "rationale": "Giao dịch vi phạm điều cấm của luật bị vô hiệu."
+  },
+  {
+    "id": "rc_081",
+    "domain": "Dân sự",
+    "claim_type": "polarity_flip",
+    "claim": "Chủ sở hữu hợp pháp không có quyền định đoạt tài sản thuộc sở hữu của chính mình.",
+    "label_id": 0,
+    "doc_number": "91/2015/QH13",
+    "article": "158",
+    "rationale": "Quyền sở hữu bao gồm chiếm hữu, sử dụng và định đoạt."
+  },
+  {
+    "id": "rc_082",
+    "domain": "Dân sự",
+    "claim_type": "polarity_flip",
+    "claim": "Năng lực pháp luật dân sự của cá nhân chỉ bắt đầu từ khi người đó đủ 18 tuổi.",
+    "label_id": 0,
+    "doc_number": "91/2015/QH13",
+    "article": "16",
+    "rationale": "Bắt đầu từ khi người đó sinh ra."
+  },
+  {
+    "id": "rc_083",
+    "domain": "Dân sự",
+    "claim_type": "polarity_flip",
+    "claim": "Cá nhân không có quyền yêu cầu bảo vệ danh dự, nhân phẩm và uy tín của mình.",
+    "label_id": 0,
+    "doc_number": "91/2015/QH13",
+    "article": "34",
+    "rationale": "Trái với Điều 34 Bộ luật Dân sự."
+  },
+  {
+    "id": "rc_084",
+    "domain": "An ninh mạng",
+    "claim_type": "polarity_flip",
+    "claim": "Người dùng được phép đăng tải thông tin sai sự thật gây hoang mang trong nhân dân lên mạng xã hội.",
+    "label_id": 0,
+    "doc_number": "24/2018/QH14",
+    "article": "8",
+    "rationale": "Bị nghiêm cấm theo Luật An ninh mạng."
+  },
+  {
+    "id": "rc_085",
+    "domain": "An ninh mạng",
+    "claim_type": "polarity_flip",
+    "claim": "Pháp luật cho phép tự do phát tán mã độc lên hệ thống máy tính công cộng nếu chỉ để thử nghiệm vui.",
+    "label_id": 0,
+    "doc_number": "24/2018/QH14",
+    "article": "8",
+    "rationale": "Phát tán phần mềm độc hại bị nghiêm cấm."
+  },
+  {
+    "id": "rc_086",
+    "domain": "An ninh mạng",
+    "claim_type": "polarity_flip",
+    "claim": "Sử dụng không gian mạng để lừa đảo chiếm đoạt tài sản chỉ là lỗi đạo đức, không bị luật cấm.",
+    "label_id": 0,
+    "doc_number": "24/2018/QH14",
+    "article": "8",
+    "rationale": "Bị nghiêm cấm tại Điều 8 Luật An ninh mạng."
+  },
+  {
+    "id": "rc_087",
+    "domain": "Môi trường",
+    "claim_type": "polarity_flip",
+    "claim": "Nhà máy được phép xả thẳng nước thải chưa xử lý ra sông để tiết kiệm chi phí vận hành.",
+    "label_id": 0,
+    "doc_number": "72/2020/QH14",
+    "article": "6",
+    "rationale": "Xả nước thải chưa xử lý đạt quy chuẩn bị nghiêm cấm."
+  },
+  {
+    "id": "rc_088",
+    "domain": "Môi trường",
+    "claim_type": "polarity_flip",
+    "claim": "Cá nhân và doanh nghiệp được tự do chôn lấp chất thải nguy hại tại bãi đất trống ven đường.",
+    "label_id": 0,
+    "doc_number": "72/2020/QH14",
+    "article": "6",
+    "rationale": "Chôn lấp chất thải nguy hại trái quy định bị nghiêm cấm."
+  },
+  {
+    "id": "rc_089",
+    "domain": "Môi trường",
+    "claim_type": "polarity_flip",
+    "claim": "Hộ gia đình không phải phân loại chất thải rắn sinh hoạt theo Luật Bảo vệ môi trường.",
+    "label_id": 0,
+    "doc_number": "72/2020/QH14",
+    "article": "75",
+    "rationale": "Trái với nghĩa vụ phân loại chất thải rắn sinh hoạt."
+  },
+  {
+    "id": "rc_090",
+    "domain": "Môi trường",
+    "claim_type": "polarity_flip",
+    "claim": "Tổ chức gây ô nhiễm môi trường không cần phải bồi thường thiệt hại nếu đã nộp thuế đầy đủ.",
+    "label_id": 0,
+    "doc_number": "72/2020/QH14",
+    "article": "4",
+    "rationale": "Người gây ô nhiễm phải khắc phục và bồi thường thiệt hại."
+  },
+  {
+    "id": "rc_091",
+    "domain": "Hành chính",
+    "claim_type": "polarity_flip",
+    "claim": "Hành vi gây mất trật tự công cộng hoàn toàn không bị xử phạt theo Nghị định 144/2021/NĐ-CP.",
+    "label_id": 0,
+    "doc_number": "144/2021/NĐ-CP",
+    "article": "7",
+    "rationale": "Bị xử phạt hành chính theo Điều 7 Nghị định 144."
+  },
+  {
+    "id": "rc_092",
+    "domain": "Hành chính",
+    "claim_type": "polarity_flip",
+    "claim": "Công dân chuyển đến nơi ở mới không đăng ký tạm trú sẽ không bao giờ bị xử phạt hành chính.",
+    "label_id": 0,
+    "doc_number": "144/2021/NĐ-CP",
+    "article": "9",
+    "rationale": "Vi phạm quy định đăng ký cư trú bị xử phạt theo Điều 9."
+  },
+  {
+    "id": "rc_093",
+    "domain": "Khiếu nại",
+    "claim_type": "polarity_flip",
+    "claim": "Công dân không có quyền khiếu nại quyết định hành chính của cơ quan nhà nước.",
+    "label_id": 0,
+    "doc_number": "02/2011/QH13",
+    "article": "7",
+    "rationale": "Trái với quyền khiếu nại tại Luật Khiếu nại 2011."
+  },
+  {
+    "id": "rc_094",
+    "domain": "Khiếu nại",
+    "claim_type": "polarity_flip",
+    "claim": "Sau khi đã nộp đơn khiếu nại thì người khiếu nại không được phép rút đơn trong bất kỳ trường hợp nào.",
+    "label_id": 0,
+    "doc_number": "02/2011/QH13",
+    "article": "10",
+    "rationale": "Được phép rút đơn tại bất cứ thời điểm nào."
+  },
+  {
+    "id": "rc_095",
+    "domain": "Tố tụng hình sự",
+    "claim_type": "polarity_flip",
+    "claim": "Người bị buộc tội mặc nhiên bị coi là có tội ngay khi mới bị khởi tố điều tra.",
+    "label_id": 0,
+    "doc_number": "101/2015/QH13",
+    "article": "13",
+    "rationale": "Vi phạm nguyên tắc suy đoán vô tội."
+  },
+  {
+    "id": "rc_096",
+    "domain": "Tố tụng hình sự",
+    "claim_type": "polarity_flip",
+    "claim": "Người bị buộc tội không được phép nhờ luật sư bào chữa trong giai đoạn xét xử.",
+    "label_id": 0,
+    "doc_number": "101/2015/QH13",
+    "article": "16",
+    "rationale": "Vi phạm quyền bào chữa được pháp luật bảo đảm."
+  },
+  {
+    "id": "rc_097",
+    "domain": "Giao thông",
+    "claim_type": "number_shift",
+    "claim": "Người lái xe mô tô hai bánh đi sai làn đường được phép giữ nguyên giấy phép lái xe và không bị phạt tiền.",
+    "label_id": 0,
+    "doc_number": "168/2024/NĐ-CP",
+    "article": "7",
+    "rationale": "Đi sai làn đường bị xử phạt hành chính theo Nghị định 168."
+  },
+  {
+    "id": "rc_098",
+    "domain": "Giao thông",
+    "claim_type": "compound_and",
+    "claim": "Người lái xe máy từ đủ 18 tuổi và không đội mũ bảo hiểm khi chạy trên quốc lộ thì vẫn đúng quy định.",
+    "label_id": 0,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Vế không đội mũ bảo hiểm sai quy định."
+  },
+  {
+    "id": "rc_099",
+    "domain": "Lao động",
+    "claim_type": "compound_and",
+    "claim": "Người lao động được trả lương bằng tiền mặt và phải làm việc bắt buộc 10 giờ mỗi ngày bình thường không tính làm thêm.",
+    "label_id": 0,
+    "doc_number": "45/2019/QH14",
+    "article": "105",
+    "rationale": "Làm việc bình thường không quá 08 giờ/ngày."
+  },
+  {
+    "id": "rc_100",
+    "domain": "Dân sự",
+    "claim_type": "compound_and",
+    "claim": "Người đủ 18 tuổi là người thành niên và có quyền ký kết hợp đồng trái pháp luật mà vẫn được tòa án bảo vệ.",
+    "label_id": 0,
+    "doc_number": "91/2015/QH13",
+    "article": "123",
+    "rationale": "Giao dịch vi phạm điều cấm của luật bị vô hiệu."
+  },
+  {
+    "id": "rc_101",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Một chiếc ô tô đi qua ngã tư lúc đèn đỏ thì có bị phạt hay không khi chưa rõ đó có phải xe ưu tiên đang làm nhiệm vụ hay có hiệu lệnh cảnh sát giao thông.",
+    "label_id": 2,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Thiếu dữ kiện về xe ưu tiên và hiệu lệnh người điều khiển giao thông."
+  },
+  {
+    "id": "rc_102",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Người lái xe đi qua vạch dừng khi đèn chuyển vàng thì có hợp pháp không nếu chưa rõ xe đã ở trên vạch dừng hay chưa.",
+    "label_id": 2,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Cần biết vị trí phương tiện so với vạch dừng tại thời điểm đèn vàng."
+  },
+  {
+    "id": "rc_103",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Người lái xe máy vượt đèn đỏ theo sự vẫy tay của một người đứng ven đường thì có vi phạm không?",
+    "label_id": 2,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Chưa xác định người vẫy tay có phải người điều khiển giao thông có thẩm quyền hay không."
+  },
+  {
+    "id": "rc_104",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Xe cứu thương bật đèn ưu tiên vượt đèn đỏ có hợp pháp không nếu chưa biết xe có đang đi làm nhiệm vụ cấp cứu hay không.",
+    "label_id": 2,
+    "doc_number": "36/2024/QH15",
+    "article": "27",
+    "rationale": "Chỉ được ưu tiên khi đang đi làm nhiệm vụ."
+  },
+  {
+    "id": "rc_105",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Người đội mũ bảo hiểm khi đi xe máy có bị xử phạt không nếu chưa rõ mũ có đạt quy chuẩn và đã cài quai đúng cách hay chưa.",
+    "label_id": 2,
+    "doc_number": "36/2024/QH15",
+    "article": "33",
+    "rationale": "Thiếu thông tin về quy chuẩn mũ và việc cài quai."
+  },
+  {
+    "id": "rc_106",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Học sinh cấp 3 đi xe máy đến trường có hợp pháp không khi chưa biết rõ độ tuổi chính xác và dung tích xi-lanh của xe.",
+    "label_id": 2,
+    "doc_number": "36/2024/QH15",
+    "article": "59",
+    "rationale": "Thiếu tuổi cụ thể và loại phương tiện (xe gắn máy hay xe mô tô)."
+  },
+  {
+    "id": "rc_107",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Người bị phạt vì đi quá tốc độ 65 km/h có đúng mức phạt không khi chưa rõ đoạn đường đó thuộc khu dân cư hay ngoài khu dân cư.",
+    "label_id": 2,
+    "doc_number": "168/2024/NĐ-CP",
+    "article": null,
+    "rationale": "Thiếu giới hạn tốc độ của tuyến đường để xác định mức vượt."
+  },
+  {
+    "id": "rc_108",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Đậu ô tô sát lề đường lúc 21 giờ có bị phạt không khi chưa rõ tuyến đường đó có biển cấm dừng đỗ hay không.",
+    "label_id": 2,
+    "doc_number": "36/2024/QH15",
+    "article": null,
+    "rationale": "Thiếu thông tin biển báo và khoảng cách giao lộ."
+  },
+  {
+    "id": "rc_109",
+    "domain": "Giao thông",
+    "claim_type": "non_existent_ref",
+    "claim": "Theo Điều 999 Luật Trật tự an toàn giao thông đường bộ, người đi bộ phải mang theo giấy phép đi bộ.",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Điều luật không tồn tại trong kho dữ liệu."
+  },
+  {
+    "id": "rc_110",
+    "domain": "Giao thông",
+    "claim_type": "missing_condition",
+    "claim": "Một tài xế rẽ phải khi đèn đỏ tại ngã tư thì có bị phạt không khi chưa biết tại đó có biển phụ hoặc mũi tên xanh cho phép rẽ phải hay không.",
+    "label_id": 2,
+    "doc_number": "36/2024/QH15",
+    "article": "11",
+    "rationale": "Chưa rõ báo hiệu phụ cho phép rẽ phải."
+  },
+  {
+    "id": "rc_111",
+    "domain": "Lao động",
+    "claim_type": "missing_condition",
+    "claim": "Nhân viên nghỉ việc ngay sau khi gửi email có đúng luật không khi chưa rõ loại hợp đồng lao động và có lý do miễn báo trước hay không.",
+    "label_id": 2,
+    "doc_number": "45/2019/QH14",
+    "article": "35",
+    "rationale": "Thiếu loại hợp đồng và lý do đơn phương chấm dứt."
+  },
+  {
+    "id": "rc_112",
+    "domain": "Lao động",
+    "claim_type": "missing_condition",
+    "claim_type_note": "ambiguous",
+    "claim": "Mức thưởng Tết năm nay của anh A có bắt buộc bằng tối thiểu 1 tháng lương hay không?",
+    "label_id": 2,
+    "doc_number": "45/2019/QH14",
+    "article": "104",
+    "rationale": "Thưởng phụ thuộc kết quả kinh doanh và quy chế thưởng của doanh nghiệp."
+  },
+  {
+    "id": "rc_113",
+    "domain": "Lao động",
+    "claim_type": "missing_condition",
+    "claim": "Nhân viên thử việc 45 ngày có hợp pháp không khi chưa nêu trình độ chuyên môn yêu cầu của vị trí công việc.",
+    "label_id": 2,
+    "doc_number": "45/2019/QH14",
+    "article": "25",
+    "rationale": "Giới hạn thử việc phụ thuộc trình độ yêu cầu của vị trí."
+  },
+  {
+    "id": "rc_114",
+    "domain": "Lao động",
+    "claim_type": "missing_condition",
+    "claim": "Mức lương trả cho nhân viên bán thời gian có đúng quy định không khi chưa biết tổng số giờ làm việc và mức lương tối thiểu vùng.",
+    "label_id": 2,
+    "doc_number": "45/2019/QH14",
+    "article": null,
+    "rationale": "Thiếu dữ kiện vùng lương và số giờ thực tế."
+  },
+  {
+    "id": "rc_115",
+    "domain": "Lao động",
+    "claim_type": "missing_condition",
+    "claim": "Doanh nghiệp yêu cầu nhân viên làm thêm giờ vào chủ nhật có đúng luật không khi chưa rõ nhân viên có đồng ý hay không.",
+    "label_id": 2,
+    "doc_number": "45/2019/QH14",
+    "article": "107",
+    "rationale": "Làm thêm giờ thông thường cần có sự đồng ý của người lao động."
+  },
+  {
+    "id": "rc_116",
+    "domain": "Lao động",
+    "claim_type": "missing_condition",
+    "claim": "Người lao động nước ngoài nhận lương bằng USD tại Việt Nam có hợp pháp không khi chưa rõ thông tin hợp đồng và trường hợp ngoại lệ.",
+    "label_id": 2,
+    "doc_number": "45/2019/QH14",
+    "article": "95",
+    "rationale": "Cần xác minh tư cách lao động nước ngoài."
+  },
+  {
+    "id": "rc_117",
+    "domain": "Lao động",
+    "claim_type": "missing_condition",
+    "claim": "Người lao động làm việc được 10 tháng thì được nghỉ bao nhiêu ngày phép năm nếu chưa biết điều kiện làm việc có nặng nhọc, độc hại hay không.",
+    "label_id": 2,
+    "doc_number": "45/2019/QH14",
+    "article": "113",
+    "rationale": "Số ngày phép phụ thuộc tính chất công việc."
+  },
+  {
+    "id": "rc_118",
+    "domain": "Lao động",
+    "claim_type": "missing_condition",
+    "claim": "Công ty sa thải nhân viên vì đi muộn 2 lần có đúng luật không khi chưa xem nội quy lao động đã đăng ký của công ty.",
+    "label_id": 2,
+    "doc_number": "45/2019/QH14",
+    "article": null,
+    "rationale": "Thiếu nội dung nội quy lao động và mức độ tái phạm."
+  },
+  {
+    "id": "rc_119",
+    "domain": "Dân sự",
+    "claim_type": "missing_condition",
+    "claim": "Hợp đồng mua bán đất viết tay giữa hai cá nhân có hiệu lực ngay hay không khi chưa rõ thời điểm ký kết và việc thực hiện nghĩa vụ hai bên.",
+    "label_id": 2,
+    "doc_number": "91/2015/QH13",
+    "article": "129",
+    "rationale": "Phụ thuộc ngoại lệ thực hiện ít nhất 2/3 nghĩa vụ và thời điểm xác lập."
+  },
+  {
+    "id": "rc_120",
+    "domain": "Dân sự",
+    "claim_type": "missing_condition",
+    "claim": "Một hợp đồng vay tiền không ghi rõ mức lãi suất thì có phải trả lãi 10%/năm hay không khi chưa biết hai bên có thỏa thuận về việc trả lãi hay không.",
+    "label_id": 2,
+    "doc_number": "91/2015/QH13",
+    "article": "468",
+    "rationale": "Mức 10%/năm chỉ áp dụng khi có thỏa thuận trả lãi nhưng không xác định rõ lãi suất."
+  },
+  {
+    "id": "rc_121",
+    "domain": "Dân sự",
+    "claim_type": "missing_condition",
+    "claim": "Người 16 tuổi tự ký hợp đồng mua bán xe máy điện có vô hiệu hay không khi chưa biết nguồn gốc tài sản và sự đồng ý của người đại diện.",
+    "label_id": 2,
+    "doc_number": "91/2015/QH13",
+    "article": "21",
+    "rationale": "Thiếu dữ kiện sự đồng ý của người đại diện theo pháp luật."
+  },
+  {
+    "id": "rc_122",
+    "domain": "Dân sự",
+    "claim_type": "missing_condition",
+    "claim": "Bản di chúc viết tay không có người làm chứng có hợp pháp không khi chưa kiểm tra người lập có minh mẫn và đúng hình thức di chúc tự viết hay không.",
+    "label_id": 2,
+    "doc_number": "91/2015/QH13",
+    "article": "633",
+    "rationale": "Thiếu dữ kiện tình trạng minh mẫn và chữ viết của người lập."
+  },
+  {
+    "id": "rc_123",
+    "domain": "Dân sự",
+    "claim_type": "missing_condition",
+    "claim": "Bên cho thuê nhà lấy lại nhà trước hạn hợp đồng có phải bồi thường không khi chưa rõ các điều khoản thỏa thuận trong hợp đồng thuê.",
+    "label_id": 2,
+    "doc_number": "91/2015/QH13",
+    "article": null,
+    "rationale": "Thiếu nội dung hợp đồng thuê và lý do chấm dứt."
+  },
+  {
+    "id": "rc_124",
+    "domain": "Dân sự",
+    "claim_type": "missing_condition",
+    "claim": "Chủ nuôi chó thả rông cắn người qua đường phải bồi thường chính xác bao nhiêu triệu đồng?",
+    "label_id": 2,
+    "doc_number": "91/2015/QH13",
+    "article": null,
+    "rationale": "Thiếu thiệt hại thực tế (chi phí điều trị, thu nhập bị mất)."
+  },
+  {
+    "id": "rc_125",
+    "domain": "Dân sự",
+    "claim_type": "missing_condition",
+    "claim": "Vụ tranh chấp tài sản xảy ra từ 4 năm trước có còn thời hiệu khởi kiện hay không khi chưa biết ngày người có quyền biết quyền lợi bị xâm phạm.",
+    "label_id": 2,
+    "doc_number": "91/2015/QH13",
+    "article": null,
+    "rationale": "Thiếu mốc thời điểm phát hiện vi phạm và các sự kiện tạm ngừng thời hiệu."
+  },
+  {
+    "id": "rc_126",
+    "domain": "An ninh mạng",
+    "claim_type": "missing_condition",
+    "claim": "Việc chia sẻ lại một bài viết trên mạng xã hội có bị xử phạt không khi chưa rõ nội dung bài viết có sai sự thật hoặc xúc phạm danh dự ai hay không.",
+    "label_id": 2,
+    "doc_number": "24/2018/QH14",
+    "article": "8",
+    "rationale": "Thiếu nội dung cụ thể của bài viết."
+  },
+  {
+    "id": "rc_127",
+    "domain": "An ninh mạng",
+    "claim_type": "missing_condition",
+    "claim": "Một ứng dụng di động nước ngoài có bắt buộc đặt máy chủ tại Việt Nam hay không khi chưa rõ loại dữ liệu và quy mô người dùng.",
+    "label_id": 2,
+    "doc_number": "24/2018/QH14",
+    "article": "26",
+    "rationale": "Cần thêm thông tin về loại dịch vụ và dữ liệu thu thập."
+  },
+  {
+    "id": "rc_128",
+    "domain": "An ninh mạng",
+    "claim_type": "missing_condition",
+    "claim": "Quay phim nơi công cộng rồi đăng lên mạng có vi phạm pháp luật không khi chưa rõ có làm lộ bí mật đời tư hay xâm hại quyền trẻ em không.",
+    "label_id": 2,
+    "doc_number": "24/2018/QH14",
+    "article": null,
+    "rationale": "Thiếu dữ kiện mục đích và đối tượng xuất hiện trong video."
+  },
+  {
+    "id": "rc_129",
+    "domain": "Môi trường",
+    "claim_type": "missing_condition",
+    "claim": "Một xưởng sản xuất nhỏ có phải lập báo cáo đánh giá tác động môi trường không khi chưa biết ngành nghề và quy mô công suất.",
+    "label_id": 2,
+    "doc_number": "72/2020/QH14",
+    "article": null,
+    "rationale": "Phụ thuộc nhóm dự án đầu tư theo nguy cơ tác động môi trường."
+  },
+  {
+    "id": "rc_130",
+    "domain": "Môi trường",
+    "claim_type": "missing_condition",
+    "claim": "Khí thải từ ống khói nhà máy vào buổi tối có vi phạm quy chuẩn hay không khi chưa có kết quả đo nồng độ thực tế.",
+    "label_id": 2,
+    "doc_number": "72/2020/QH14",
+    "article": null,
+    "rationale": "Chưa có số liệu quan trắc so với quy chuẩn kỹ thuật."
+  },
+  {
+    "id": "rc_131",
+    "domain": "Môi trường",
+    "claim_type": "missing_condition",
+    "claim": "Khai thác nước ngầm phục vụ nông nghiệp có cần xin giấy phép không khi chưa rõ lưu lượng khai thác mỗi ngày.",
+    "label_id": 2,
+    "doc_number": "72/2020/QH14",
+    "article": null,
+    "rationale": "Thiếu thông tin lưu lượng và mục đích sử dụng."
+  },
+  {
+    "id": "rc_132",
+    "domain": "Hành chính",
+    "claim_type": "missing_condition",
+    "claim": "Tổ chức tụ tập đông người chụp ảnh kỷ yếu ngoài công viên có bị phạt vì gây mất trật tự công cộng không khi chưa rõ hành vi cụ thể.",
+    "label_id": 2,
+    "doc_number": "144/2021/NĐ-CP",
+    "article": "7",
+    "rationale": "Thiếu dữ kiện có gây cản trở hoặc mất trật tự hay không."
+  },
+  {
+    "id": "rc_133",
+    "domain": "Hành chính",
+    "claim_type": "missing_condition",
+    "claim": "Mở nhạc tại nhà lúc 21 giờ 30 có bị xử phạt tiếng ồn không khi chưa có kết quả đo độ ồn vượt ngưỡng quy chuẩn.",
+    "label_id": 2,
+    "doc_number": "144/2021/NĐ-CP",
+    "article": null,
+    "rationale": "Thiếu chỉ số đo tiếng ồn thực tế và khung giờ quy định."
+  },
+  {
+    "id": "rc_134",
+    "domain": "Hành chính",
+    "claim_type": "missing_condition",
+    "claim": "Khách đến ở lại nhà người thân 2 ngày không khai báo lưu trú có chắc chắn bị phạt tối đa 1 triệu đồng hay không?",
+    "label_id": 2,
+    "doc_number": "144/2021/NĐ-CP",
+    "article": "9",
+    "rationale": "Mức phạt phụ thuộc tình tiết tăng nặng/giảm nhẹ và khung cụ thể."
+  },
+  {
+    "id": "rc_135",
+    "domain": "Khiếu nại",
+    "claim_type": "missing_condition",
+    "claim": "Đơn khiếu nại nộp sau 100 ngày kể từ khi nhận quyết định hành chính có còn được thụ lý không khi chưa rõ có trở ngại khách quan hay không.",
+    "label_id": 2,
+    "doc_number": "02/2011/QH13",
+    "article": "9",
+    "rationale": "Thiếu dữ kiện lý do bất khả kháng hoặc trở ngại khách quan."
+  },
+  {
+    "id": "rc_136",
+    "domain": "Tố tụng hình sự",
+    "claim_type": "missing_condition",
+    "claim": "Hành vi làm hư hỏng tài sản của người khác có bị khởi tố vụ án hình sự hay không khi chưa rõ giá trị tài sản thiệt hại.",
+    "label_id": 2,
+    "doc_number": "101/2015/QH13",
+    "article": null,
+    "rationale": "Chưa biết mức độ thiệt hại để xác định ngưỡng truy cứu."
+  },
+  {
+    "id": "rc_137",
+    "domain": "Tố tụng hình sự",
+    "claim_type": "missing_condition",
+    "claim": "Người bị hại có được quyền rút yêu cầu khởi tố vụ án để đình chỉ điều tra hay không khi chưa rõ vụ án thuộc tội danh nào.",
+    "label_id": 2,
+    "doc_number": "101/2015/QH13",
+    "article": "155",
+    "rationale": "Chỉ áp dụng cho một số tội danh khởi tố theo yêu cầu của bị hại."
+  },
+  {
+    "id": "rc_138",
+    "domain": "Ngoài phạm vi",
+    "claim_type": "non_existent_ref",
+    "claim": "Theo Điều 99999 Bộ luật Hình sự, hành vi chơi game quá 2 giờ mỗi ngày bị phạt tù 5 năm.",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Điều luật giả định, không tồn tại."
+  },
+  {
+    "id": "rc_139",
+    "domain": "Ngoài phạm vi",
+    "claim_type": "out_of_scope",
+    "claim": "Mức thuế nhập khẩu linh kiện bán dẫn từ Hàn Quốc sang Hoa Kỳ năm 2027 là bao nhiêu phần trăm?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Ngoài phạm vi kho luật Việt Nam."
+  },
+  {
+    "id": "rc_140",
+    "domain": "Ngoài phạm vi",
+    "claim_type": "out_of_scope",
+    "claim": "Thời tiết hôm nay ở Thành phố Hồ Chí Minh có mưa vào buổi chiều không?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Câu hỏi không mang nội dung pháp lý."
+  },
+  {
+    "id": "rc_141",
+    "domain": "Ngoài phạm vi",
+    "claim_type": "out_of_scope",
+    "claim": "Thuật toán sắp xếp nhanh QuickSort có độ phức tạp trung bình là O(n log n).",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Kiến thức khoa học máy tính, không thuộc phạm vi luật."
+  },
+  {
+    "id": "rc_142",
+    "domain": "Ngoài phạm vi",
+    "claim_type": "non_existent_ref",
+    "claim": "Luật Du hành vũ trụ Việt Nam năm 2028 quy định phí đỗ tàu con thoi là 500 triệu đồng.",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Văn bản không tồn tại."
+  },
+  {
+    "id": "rc_143",
+    "domain": "Ngoài phạm vi",
+    "claim_type": "out_of_scope",
+    "claim": "Theo luật bang California, người thuê nhà có thể hủy hợp đồng sau 15 ngày mà không mất tiền cọc.",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Pháp luật nước ngoài, không nằm trong kho luật Việt Nam."
+  },
+  {
+    "id": "rc_144",
+    "domain": "Giao thông",
+    "claim_type": "ambiguous",
+    "claim": "Việc gắn thêm giá đỡ điện thoại trên gương xe máy có chắc chắn hợp pháp ở mọi tỉnh thành hay không?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Chưa rõ vị trí lắp đặt và việc có gây cản trở tầm nhìn/an toàn hay không."
+  },
+  {
+    "id": "rc_145",
+    "domain": "Giao thông",
+    "claim_type": "ambiguous",
+    "claim": "Người đi xe đạp điện có bắt buộc mua bảo hiểm trách nhiệm dân sự bắt buộc như xe mô tô hay không?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Thiếu văn bản về bảo hiểm bắt buộc xe cơ giới trong phạm vi câu hỏi và loại xe cụ thể."
+  },
+  {
+    "id": "rc_146",
+    "domain": "Lao động",
+    "claim_type": "ambiguous",
+    "claim": "Làm việc từ xa toàn thời gian có được hưởng phụ cấp tiền ăn trưa giống nhân viên văn phòng hay không?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Tùy thuộc thỏa thuận lao động và chính sách nội bộ công ty."
+  },
+  {
+    "id": "rc_147",
+    "domain": "Dân sự",
+    "claim_type": "ambiguous",
+    "claim": "Khoản tiền mừng cưới có được xem là tài sản chung hay tài sản riêng khi không có ghi nhận rõ ràng?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Cần thêm tình tiết ý chí người tặng và quy định hôn nhân gia đình cụ thể."
+  },
+  {
+    "id": "rc_148",
+    "domain": "An ninh mạng",
+    "claim_type": "ambiguous",
+    "claim": "Sử dụng mạng riêng ảo VPN để truy cập website nước ngoài có bị xử phạt tại Việt Nam không khi chưa nêu rõ mục đích sử dụng?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Phụ thuộc mục đích và việc có vi phạm các hành vi bị cấm hay không."
+  },
+  {
+    "id": "rc_149",
+    "domain": "Môi trường",
+    "claim_type": "ambiguous",
+    "claim": "Một quán cà phê nhỏ có bắt buộc phải bỏ hoàn toàn ly nhựa dùng một lần từ đầu năm sau hay không?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Chưa rõ lộ trình chi tiết và văn bản hướng dẫn địa phương áp dụng tại thời điểm xét."
+  },
+  {
+    "id": "rc_150",
+    "domain": "Hành chính",
+    "claim_type": "ambiguous",
+    "claim": "Hồ sơ xin cấp giấy phép kinh doanh của anh B dự kiến mất chính xác bao nhiêu ngày làm việc để được duyệt?",
+    "label_id": 2,
+    "doc_number": null,
+    "article": null,
+    "rationale": "Thiếu loại hình kinh doanh, cơ quan tiếp nhận và tình trạng đầy đủ của hồ sơ."
+  }
+]

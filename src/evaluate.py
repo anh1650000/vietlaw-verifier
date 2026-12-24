@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import unicodedata
 from pathlib import Path
 
@@ -39,8 +40,9 @@ from model import (
 from train import DualTokenizerCollator, LegalNLIDataset
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-PROCESSED_DIR = BASE_DIR / "data" / "processed"
-MODELS_DIR = BASE_DIR / "models"
+_DATA_ROOT = Path(os.getenv("VIETLAW_DATA_DIR") or (BASE_DIR / "data"))
+PROCESSED_DIR = _DATA_ROOT / "processed"
+MODELS_DIR = Path(os.getenv("VIETLAW_MODELS_DIR") or (BASE_DIR / "models"))
 FIGURES_DIR = BASE_DIR / "reports" / "figures"
 
 HF_SAMPLE_PER_CLASS = 10
