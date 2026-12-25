@@ -1,7 +1,7 @@
 # VietLaw Verifier
 
-**Hệ thống Kiểm chứng Tính Pháp lý Đa phương thức cho Pháp luật Việt Nam**  
-_(Backend FastAPI · Giao diện SPA Vue 3 + Tailwind CSS · Truy xuất lai Hybrid Retrieval · Dual-Transformer NLI · Vietnamese OCR)_
+**Hệ thống Kiểm chứng Tính Pháp lý cho Pháp luật Việt Nam**  
+_(Backend FastAPI · Giao diện SPA Vue 3 + Tailwind CSS · Truy xuất lai Hybrid Retrieval + BGE-Reranker · Dual-Transformer NLI · Vietnamese OCR)_
 
 [![Python](https://img.shields.io/badge/Python-3.12-1e3a8a.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.4%2B-ee4c2c.svg)](https://pytorch.org/)
@@ -57,6 +57,8 @@ flowchart LR
     D --> E["5. Phản hồi<br/>FastAPI JSON<br/>& Vue 3 SPA"]
 ```
 
+> **Ghi chú kiến trúc thực tế:** Checkpoint hiện tại (`best_legal_fusion.pth`) được huấn luyện trên dữ liệu **văn bản thuần** (Dual-Transformer `E5 + PhoBERT`). Khi đầu vào là ảnh/infographic, `VietnameseOCREngine` trích xuất chữ tiếng Việt trước rồi mới đưa vào tầng truy xuất và kiểm chứng NLI. Nhánh thị giác `ResNet18` / Cross-Modal Attention trong `model.py` hiện chưa được train bằng ảnh thực (đầu vào ảnh được đặt bằng `0` khi train) và được giữ lại để tương thích kích thước trọng số `(641, 641)` của checkpoint.
+
 ---
 
 ## 3. Giải thích Thuật ngữ Dễ hiểu
@@ -68,7 +70,7 @@ flowchart LR
 | **FAISS Dense Search (Tìm kiếm ngữ nghĩa)**                       | Thư viện tìm kiếm vector (`faiss`) so sánh _ý nghĩa_ của câu thay vì chỉ khớp mặt chữ, sử dụng vector biểu diễn từ mô hình **E5**.                                                                          |
 | **RRF (Reciprocal Rank Fusion)**                                  | Công thức gộp hai danh sách xếp hạng (BM25 + FAISS) công bằng bằng cách cộng `1 / (rrf_k + thứ hạng)`, giúp điều khoản đứng cao ở một hoặc cả hai bên đều được ưu tiên.                                     |
 | **Cross-Encoder Reranker**                                        | Bộ đọc tầng 2 (`BAAI/bge-reranker-v2-m3`) đọc _đồng thời_ câu hỏi và từng đoạn luật trong Top-15 để chấm lại điểm và đẩy đúng Khoản/Điểm lên hạng 1.                                                        |
-| **Dual-Transformer Fusion**                                       | Kiến trúc phân loại kết hợp **2 mô hình ngôn ngữ song song**: **Multilingual-E5** (giỏi so khớp cặp câu) và **PhoBERT-base-v2** (hiểu sâu từ ghép tiếng Việt), ghép cùng đặc trưng ảnh từ **ResNet18**.     |
+| **Dual-Transformer Fusion** | Kiến trúc phân loại kết hợp **2 mô hình ngôn ngữ song song**: **Multilingual-E5** (giỏi so khớp cặp câu) và **PhoBERT-base-v2** (hiểu sâu từ ghép tiếng Việt). Nhánh `ResNet18` tồn tại trong `model.py` để tương thích checkpoint cũ nhưng chưa được train bằng ảnh. |
 | **Cross-Modal Attention & Fusion Gate**                           | Cơ chế giúp phần văn bản "chú ý" đúng vào tín hiệu thị giác trong ảnh (như dấu `X` đỏ biểu thị hành vi cấm) và tự điều chỉnh trọng số pha trộn giữa chữ và ảnh.                                             |
 | **Focal Loss**                                                    | Hàm mất mát giúp mô hình giảm bớt sự tập trung vào các câu "quá dễ", dồn sức học những câu khó (như đảo chủ thể hoặc đổi 1 chữ phủ định).                                                                   |
 | **Temperature Scaling (Hiệu chỉnh nhiệt độ)**                     | Bước hiệu chỉnh xác suất sau khi train: chia điểm thô (`logits`) cho một con số `T` học được trên tập Validation (**`T = 0.6964`**) trước khi đưa qua `softmax`, giúp phần trăm độ tin cậy sát thực tế hơn. |
@@ -89,15 +91,15 @@ Các biểu đồ phân tích dữ liệu, quá trình huấn luyện và đánh
 | :-------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------: |
 | ![Top văn bản DOCX luật gốc theo số lượng chunk](reports/figures/01_eda_luat_docx_chunks.png) | ![Phân bố 3 lớp NLI và nguồn tạo mẫu](reports/figures/02_eda_nli_balance.png) |
 
-### 4.2. Quá trình Huấn luyện & Đánh giá Phân loại NLI
+### 4.2. Quá trình Huấn luyện & Đánh giá Phân loại NLI (Test Set thực tế)
 
-|                Đường cong huấn luyện (Loss, Accuracy, Macro-F1, LR)                 |                 Ma trận nhầm lẫn chuẩn hóa trên tập Test                 |
-| :---------------------------------------------------------------------------------: | :----------------------------------------------------------------------: |
-| ![Đường cong huấn luyện Dual-Transformer NLI](reports/figures/train_nli_curves.png) | ![Ma trận nhầm lẫn chuẩn hóa](reports/figures/eval_confusion_matrix.png) |
+|                Đường cong huấn luyện (Loss, Accuracy, Macro-F1, LR)                 |                 Ma trận nhầm lẫn chuẩn hóa trên `test_nli` (2.747 mẫu)                 |
+| :---------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
+| ![Đường cong huấn luyện Dual-Transformer NLI](reports/figures/train_nli_curves.png) | ![Ma trận nhầm lẫn test](reports/figures/best_legal_fusion_test_confusion_matrix.png) |
 
-|        Đường cong ROC-AUC theo từng lớp kiểm chứng         |                   Độ chính xác theo từng dạng tình huống kiểm thử                   |
-| :--------------------------------------------------------: | :---------------------------------------------------------------------------------: |
-| ![Đường cong ROC-AUC](reports/figures/eval_roc_curves.png) | ![Độ chính xác theo dạng tình huống](reports/figures/eval_accuracy_by_mutation.png) |
+|        Đường cong ROC-AUC trên `test_nli`         |                   Độ chính xác theo từng dạng tình huống kiểm thử                   |
+| :-----------------------------------------------: | :---------------------------------------------------------------------------------: |
+| ![Đường cong ROC-AUC test](reports/figures/best_legal_fusion_test_roc_curves.png) | ![Độ chính xác theo dạng tình huống](reports/figures/best_legal_fusion_test_accuracy_by_mutation.png) |
 
 ### 4.3. So sánh Truy xuất Điều/Khoản luật & Phân bố Độ dài
 
@@ -120,23 +122,60 @@ Các biểu đồ phân tích dữ liệu, quá trình huấn luyện và đánh
 
 </details>
 
-### 4.4. Tóm tắt Số liệu Chính (từ `reports/*.json`)
+### 4.4. Kết quả Thực nghiệm Đầy đủ (từ `reports/*.json`)
 
-- **Kho luật (`reports/preprocess_summary.json`):** **21** văn bản gốc · **3.217** Điều · **20.149** chunk thô · **19.667** chunk sạch đã lập chỉ mục.
-- **Tập dữ liệu chia theo `article_id` (chống rò rỉ):**
-    - Huấn luyện E5 Retriever: `6.247` train / `882` val / `871` test
-    - Huấn luyện NLI Verifier: `17.724` train / `2.437` val / `2.747` test
-- **Mô hình NLI tốt nhất (`reports/train_history.json`):**
-    - **Validation Macro-F1:** **`0.9572`** (`95.72%`)
-    - **Validation Accuracy:** **`0.9557`** (`95.57%`)
-    - **Nhiệt độ hiệu chỉnh (`Temperature`):** **`0.6964`** (tối ưu bằng L-BFGS trên Validation logits)
-- **Đánh giá Truy xuất (`reports/legal_evaluation.json`, 20 truy vấn luật giao thông chuẩn):**
+#### A. Kho luật & Chia dữ liệu (`reports/preprocess_summary.json`)
+- **Kho luật:** **21** văn bản gốc · **3.217** Điều · **20.149** chunk thô · **19.667** chunk sạch đã lập chỉ mục.
+- **Tập dữ liệu chia theo `article_id` (chống rò rỉ dữ liệu):**
+  - E5 Retriever: `6.247` train / `882` val / `871` test
+  - NLI Verifier: `17.724` train / `2.437` val / `2.747` test
 
-| Phương pháp               | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR@5  | Article@5 |
-| :------------------------ | :------: | :------: | :------: | :-------: | :----: | :-------: |
-| **BM25 Only**             |   0.30   |   0.35   |   0.45   |   0.45    | 0.3500 | **0.90**  |
-| **Dense E5 Only**         |   0.20   |   0.35   |   0.35   |   0.35    | 0.2583 |   0.75    |
-| **Hybrid RRF (α = 0.25)** |   0.25   | **0.40** |   0.40   |   0.45    | 0.3167 | **0.90**  |
+#### B. Phân loại NLI trên `val_nli` & `test_nli` (`reports/legal_nli.json`)
+
+| Tập đánh giá | Số mẫu | Accuracy | Macro-F1 | Temperature (`T`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`val_nli`** | 2.437 | `95.57%` | `95.72%` | `0.6964` |
+| **`test_nli`** | 2.747 | **`96.87%`** | **`97.01%`** | `0.6964` |
+
+#### C. Benchmark Truy xuất 4 phương pháp trên 123 câu có nhãn (`reports/retrieval_benchmark_150.json`, RTX 3050 GPU)
+
+| Phương pháp | Doc@1 | Doc@5 | Article@1 | Article@3 | Article@5 | Article@10 | MRR@5 | MRR@10 | Độ trễ TB |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Dense E5 Only** | 71.54% | 83.74% | 53.66% | 62.60% | 67.48% | 73.98% | 0.5882 | 0.5980 | 351 ms |
+| **BM25 Only** | 86.18% | 95.93% | 62.60% | 76.42% | 79.67% | 86.18% | 0.6961 | 0.7056 | **311 ms** |
+| **Hybrid RRF (α = 0.25)** | **86.99%** | **98.37%** | 66.67% | 78.86% | 82.93% | 86.18% | 0.7293 | 0.7336 | 329 ms |
+| **Hybrid RRF + BGE-Reranker** | **86.99%** | 97.56% | **71.54%** | **82.11%** | **83.74%** | **87.80%** | **0.7642** | **0.7701** | 963 ms |
+
+- **Hybrid RRF** vượt **BM25 thuần** ở mọi chỉ số chính (`Article@1` +4.07%, `Article@5` +3.26%, `MRR@5` +0.0332, `Doc@5` đạt **98.37%**).
+- **Bổ sung `BAAI/bge-reranker-v2-m3`** nâng **`Article@1` lên 71.54% (+8.94% so với BM25)** và **`MRR@5` lên 0.7642 (+0.0681 so với BM25)** với chi phí độ trễ thêm ~634 ms/truy vấn trên RTX 3050 4GB.
+
+#### D. Đánh giá End-to-End trên 150 nhận định thực tế tự viết (`reports/real_claims_eval.json`)
+
+| Chỉ số | Giá trị |
+| :--- | :---: |
+| **Accuracy tổng thể** | **`51.33%`** *(77/150)* |
+| **Macro-F1** | **`47.23%`** |
+| **`Doc@5` / `Article@5`** | **`96.32%` / `82.11%`** |
+| **Precision / Recall lớp `0` (Sai)** | `75.00%` / `24.00%` |
+| **Precision / Recall lớp `1` (Đúng)** | **`100.00%`** / `30.00%` |
+| **Precision / Recall lớp `2` (Chưa đủ căn cứ)** | `42.02%` / **`100.00%`** |
+
+```text
+Ma trận nhầm lẫn trên 150 câu thực tế:
+                  Dự đoán 0 (Sai)   Dự đoán 1 (Đúng)   Dự đoán 2 (Chưa đủ)
+Thực tế 0 (Sai):         12                0                   38
+Thực tế 1 (Đúng):         4               15                   31
+Thực tế 2 (Chưa đủ):      0                0                   50
+```
+
+#### E. Phân tích Lỗi & Giới hạn Hiện tại (Out-of-Distribution)
+
+- **Mô hình đang quá bảo thủ chứ không đoán bừa:** Khi dám kết luận, lớp `Đúng` đạt Precision **100%** (15/15 đúng) và lớp `Sai` đạt Precision **75%** (12/16 đúng), lớp `Chưa đủ căn cứ` bắt đủ **50/50**.
+- **Nguyên nhân tụt xuống 51.33% trên câu tự viết:** Có **69/100** câu Đúng/Sai bị đẩy về `Chưa đủ căn cứ` (trong đó **57 câu đã truy xuất đúng Điều luật**!). Do dữ liệu train tự sinh (`preprocess_eda.py`) tạo lớp `0`/`1` bám khá sát mặt chữ điều luật gốc, còn lớp `2` (`doc_gpu_hard_nei`) là cặp diễn đạt lệch nhau -> mô hình học vẹt shortcut: *"diễn đạt khác cách viết trong luật -> `Chưa đủ căn cứ`"*.
+- **Hướng cải tiến rõ ràng:**
+  1. Bổ sung dữ liệu NLI diễn đạt tự nhiên (paraphrase) cho lớp `0`/`1` và giảm tỉ lệ câu ghép lệch đơn giản ở lớp `2`.
+  2. Tinh gọn `LegalMultimodalVerifier` khi huấn luyện lại phiên bản mới bằng text-only thuần (bỏ hoàn toàn nhánh `ResNet18` chưa train) hoặc thu thập dữ liệu ảnh infographic có nhãn thật nếu muốn train đa phương thức thực thụ.
+  3. Tinh chỉnh bước lọc/độ tin cậy cho `real_claims_150` bằng tập phát triển riêng để tránh bị rớt oan 57 câu tìm đúng Điều.
 
 ---
 

@@ -1,0 +1,10 @@
+{
+  "best_legal_fusion_val": {
+    "accuracy": 0.9556832170701682,
+    "macro_f1": 0.9571830900865766
+  },
+  "best_legal_fusion_test": {
+    "accuracy": 0.9686931197670186,
+    "macro_f1": 0.9701223873882929
+  }
+}

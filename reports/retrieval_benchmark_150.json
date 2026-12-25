@@ -1,0 +1,67 @@
+{
+  "benchmark_file": "D:/CTU/CT282 - Deep Learning/vietlaw-verifier/data/benchmark/real_claims_150.json",
+  "num_queries": 123,
+  "alpha_dense": 0.25,
+  "rrf_k": 20,
+  "rerank_top_k": 15,
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "device": "cuda",
+  "methods": {
+    "BM25": {
+      "Doc@1": 0.8618,
+      "Article@1": 0.626,
+      "Doc@3": 0.935,
+      "Article@3": 0.7642,
+      "Doc@5": 0.9593,
+      "Article@5": 0.7967,
+      "Doc@10": 0.9919,
+      "Article@10": 0.8618,
+      "MRR@5": 0.6961,
+      "MRR@10": 0.7056,
+      "avg_latency_ms": 310.9,
+      "total_seconds": 38.24
+    },
+    "Dense": {
+      "Doc@1": 0.7154,
+      "Article@1": 0.5366,
+      "Doc@3": 0.8049,
+      "Article@3": 0.626,
+      "Doc@5": 0.8374,
+      "Article@5": 0.6748,
+      "Doc@10": 0.9106,
+      "Article@10": 0.7398,
+      "MRR@5": 0.5882,
+      "MRR@10": 0.598,
+      "avg_latency_ms": 351.3,
+      "total_seconds": 43.22
+    },
+    "Hybrid": {
+      "Doc@1": 0.8699,
+      "Article@1": 0.6667,
+      "Doc@3": 0.9675,
+      "Article@3": 0.7886,
+      "Doc@5": 0.9837,
+      "Article@5": 0.8293,
+      "Doc@10": 0.9919,
+      "Article@10": 0.8618,
+      "MRR@5": 0.7293,
+      "MRR@10": 0.7336,
+      "avg_latency_ms": 329.0,
+      "total_seconds": 40.47
+    },
+    "Hybrid+Reranker": {
+      "Doc@1": 0.8699,
+      "Article@1": 0.7154,
+      "Doc@3": 0.9512,
+      "Article@3": 0.8211,
+      "Doc@5": 0.9756,
+      "Article@5": 0.8374,
+      "Doc@10": 0.9919,
+      "Article@10": 0.878,
+      "MRR@5": 0.7642,
+      "MRR@10": 0.7701,
+      "avg_latency_ms": 962.6,
+      "total_seconds": 118.4
+    }
+  }
+}

@@ -106,7 +106,7 @@
       "source": "data/Luat/168_2024_ND-CP_m_619502.docx",
       "page": 1,
       "correct_evidence": false,
-      "confidence": 0.8567098379135132,
+      "confidence": 0.9383247494697571,
       "reasons": [
         "Chưa đối chiếu đủ chủ thể/hành vi bằng quy tắc và NLI chưa đủ độ tin cậy.",
         "Cần xác định thêm trường hợp ngoại lệ trong điều này.",
@@ -120,7 +120,7 @@
       "source": "data/Luat/36_2024_QH15_m_444251.docx",
       "page": 1,
       "correct_evidence": true,
-      "confidence": 0.5157760381698608,
+      "confidence": 0.5255271196365356,
       "reasons": [
         "Chưa có metadata ngày hiệu lực đầy đủ; đang đối chiếu theo văn bản mới nhất trong kho."
       ]
@@ -132,7 +132,7 @@
       "source": "data/Luat/36_2024_QH15_m_444251.docx",
       "page": 1,
       "correct_evidence": false,
-      "confidence": 0.5951805710792542,
+      "confidence": 0.6493675708770752,
       "reasons": [
         "Chưa có metadata ngày hiệu lực đầy đủ; đang đối chiếu theo văn bản mới nhất trong kho."
       ]
@@ -144,7 +144,7 @@
       "source": "data/Luat/36_2024_QH15_m_444251.docx",
       "page": 1,
       "correct_evidence": false,
-      "confidence": 0.9420316219329834,
+      "confidence": 0.9863026738166809,
       "reasons": [
         "Chưa đối chiếu đủ chủ thể/hành vi bằng quy tắc và NLI chưa đủ độ tin cậy.",
         "Cần xác định thêm trường hợp ngoại lệ trong điều này.",

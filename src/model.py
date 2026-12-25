@@ -374,7 +374,14 @@ def mean_pooling(last_hidden: torch.Tensor, attention_mask: torch.Tensor) -> tor
 
 
 class LegalMultimodalVerifier(nn.Module):
-    """Dual-Transformer (E5 + PhoBERT) + Cross-Modal Attention Fusion."""
+    """
+    Dual-Transformer (E5 + PhoBERT) NLI verifier.
+
+    Note: The vision / Cross-Modal Attention branch (ResNet18 + 6 visual cues) is
+    retained for checkpoint compatibility with `best_legal_fusion.pth` (641-dim
+    fusion input), which was trained on text-only NLI batches (`has_image = 0`).
+    At inference, OCR converts images to text before feeding this classifier.
+    """
 
     VALID_MODES = {"dual_transformer", "e5_only", "phobert_only"}
 
